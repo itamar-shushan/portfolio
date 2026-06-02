@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rmdir '{assets,docs}' && ls assets/ | head -20)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git -c user.email=itamarbs@monday.com -c user.name='Itamar' commit -m \"Initial portfolio site\")"
+    ]
+  }
+}

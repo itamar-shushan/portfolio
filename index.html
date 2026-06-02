@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Itamar Ben Shushan — Product Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0a;--surface:#111;--surface2:#161616;--border:#1e1e1e;
+  --text:#e8e4dc;--muted:#555;--muted2:#888;--accent:#c9f240;
+  --serif:'DM Serif Display',serif;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;overflow-x:hidden;cursor:none}
+
+/* ── custom cursor ── */
+.cur{position:fixed;width:10px;height:10px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s}
+.cur-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,242,64,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+
+/* ── scroll pill cursor ── */
+#scroll-pill{
+  position:fixed;
+  bottom:40px;left:50%;transform:translateX(-50%);
+  z-index:8000;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(12px);
+  padding:12px 22px;
+  border-radius:100px;
+  font-size:12px;letter-spacing:.14em;text-transform:lowercase;color:var(--text);
+  pointer-events:none;
+  transition:opacity .5s,transform .5s;
+}
+#scroll-pill.hidden{opacity:0;transform:translateX(-50%) translateY(12px)}
+.pill-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pillPulse 1.4s infinite}
+@keyframes pillPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+
+/* ── page transition overlay ── */
+#transition-overlay{position:fixed;inset:0;z-index:9000;background:var(--bg);transform:translateY(100%);pointer-events:none}
+#transition-overlay.enter{animation:ovEnter .55s cubic-bezier(.76,0,.24,1) forwards}
+#transition-overlay.exit{animation:ovExit .55s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes ovEnter{from{transform:translateY(100%)}to{transform:translateY(0%)}}
+@keyframes ovExit{from{transform:translateY(0%)}to{transform:translateY(-100%)}}
+
+/* ══════════════════════════════════
+   INTRO SEQUENCE
+══════════════════════════════════ */
+#intro{
+  position:relative;
+  /* tall enough to scroll through all scenes */
+  height:600vh;
+  background:var(--bg);
+}
+
+#intro-sticky{
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ambient bg glow that shifts through intro */
+#intro-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 60% at 50% 60%, rgba(201,242,64,.07), transparent 70%);
+  opacity:0;transition:opacity 1s;
+}
+
+/* scene container */
+.scene{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0 48px;
+  opacity:0;
+  pointer-events:none;
+  transition:none;/* JS handles all transitions */
+}
+
+/* scene 1 entrance — animates in from below after 1.5s on page load */
+#s1{opacity:1}
+#s1 .s1-greeting{
+  opacity:0;transform:translateY(24px);
+  animation:s1WordIn .8s cubic-bezier(.76,0,.24,1) 1.5s forwards;
+}
+#s1 .s1-main{
+  opacity:0;transform:translateY(40px);
+  animation:s1WordIn 1s cubic-bezier(.76,0,.24,1) 1.65s forwards;
+}
+#s1 .s1-sub{
+  opacity:0;transform:translateY(24px);
+  animation:s1WordIn .8s cubic-bezier(.76,0,.24,1) 1.95s forwards;
+}
+@keyframes s1WordIn{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── scene 1: welcome ── */
+#s1 .s1-greeting{
+  font-size:clamp(13px,1.4vw,16px);letter-spacing:.22em;text-transform:lowercase;
+  color:var(--muted2);margin-bottom:32px;
+}
+#s1 .s1-main{
+  font-family:var(--serif);
+  font-size:clamp(52px,8vw,120px);
+  line-height:.95;font-weight:400;text-align:center;
+  max-width:900px;
+}
+#s1 .s1-main em{font-style:italic;color:var(--muted2)}
+#s1 .s1-sub{
+  margin-top:36px;font-size:clamp(13px,1.3vw,16px);letter-spacing:.1em;
+  color:var(--muted2);text-transform:lowercase;
+}
+
+/* ── scene 2: photo + name ── */
+#s2{flex-direction:row;gap:80px;justify-content:center;align-items:center}
+#s2 .photo-wrap{
+  width:clamp(200px,22vw,310px);
+  aspect-ratio:3/4;
+  border-radius:24px;
+  overflow:hidden;
+  flex-shrink:0;
+  border:1px solid rgba(255,255,255,.08);
+  position:relative;
+  /* tilt + shadow for a "living" feel */
+  transform:rotate(-4deg);
+  box-shadow:
+    0 24px 60px rgba(0,0,0,.6),
+    0 0 0 1px rgba(255,255,255,.05),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  animation:photoFloat 5s ease-in-out infinite;
+}
+@keyframes photoFloat{
+  0%,100%{transform:rotate(-4deg) translateY(0px)}
+  50%{transform:rotate(-3deg) translateY(-10px)}
+}
+#s2 .photo-ph{
+  width:100%;height:100%;
+  background:linear-gradient(160deg,#1a1a2e,#2a2a3e,#1a1a2e);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+#s2 .photo-ph::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.5) 100%);
+}
+#s2 .photo-ph::after{
+  content:'your photo';
+  position:absolute;bottom:20px;left:0;right:0;text-align:center;
+  font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.2);text-transform:lowercase;
+  z-index:1;
+}
+#s2 .photo-ph svg{opacity:.12;position:relative;z-index:0}
+#s2 .s2-text{display:flex;flex-direction:column;gap:24px;max-width:480px}
+#s2 .s2-name{font-family:var(--serif);font-size:clamp(36px,4.5vw,64px);line-height:1;font-weight:400}
+#s2 .s2-name em{font-style:italic;color:var(--muted2)}
+#s2 .s2-role{font-size:clamp(13px,1.2vw,15px);letter-spacing:.1em;color:var(--muted2);text-transform:lowercase}
+#s2 .s2-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--border);border-radius:100px;font-size:11px;letter-spacing:.1em;color:var(--muted2);text-transform:lowercase;width:fit-content}
+#s2 .s2-badge-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pillPulse 2s infinite}
+
+/* ── scene 3: about lines ── */
+#s3{text-align:center;gap:0}
+.s3-line{
+  font-family:var(--serif);
+  font-size:clamp(28px,4.5vw,66px);
+  line-height:1.1;font-weight:400;
+  max-width:900px;
+  overflow:hidden;
+}
+.s3-line-inner{display:block;transform:translateY(100%);transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.s3-line.in .s3-line-inner{transform:translateY(0)}
+.s3-line.out .s3-line-inner{transform:translateY(-100%)}
+.s3-line em{font-style:italic;color:var(--muted2)}
+.s3-accent{color:var(--accent)}
+
+/* ── scene 4: stats ── */
+#s4{flex-direction:row;gap:clamp(40px,6vw,100px);align-items:center;justify-content:center}
+.s4-stat{text-align:center;display:flex;flex-direction:column;gap:12px}
+.s4-num{font-family:var(--serif);font-size:clamp(48px,7vw,96px);line-height:1;color:var(--accent)}
+.s4-label{font-size:12px;letter-spacing:.12em;color:var(--muted2);text-transform:lowercase}
+.s4-divider{width:1px;height:80px;background:var(--border)}
+
+/* ── scene 5: transition into site ── */
+#s5{text-align:center}
+#s5 .s5-text{font-family:var(--serif);font-size:clamp(24px,3vw,44px);line-height:1.2;color:var(--muted2)}
+#s5 .s5-text em{font-style:italic;color:var(--text)}
+
+/* word-by-word mask for s3 */
+.word-mask{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.15}
+.word-inner{display:inline-block;transform:translateY(110%);transition:transform .7s cubic-bezier(.76,0,.24,1)}
+
+/* ── intro exit curtain ── */
+#intro-curtain{
+  position:fixed;inset:0;z-index:7000;
+  background:var(--bg);
+  transform:translateY(100%);
+  pointer-events:none;
+}
+
+/* ══════════════════════════════════
+   MAIN PORTFOLIO (hidden until intro done)
+══════════════════════════════════ */
+#portfolio{
+  opacity:0;
+  /* keep it in flow so page has correct height after intro */
+}
+#portfolio.revealed{opacity:1;transition:opacity .8s .2s}
+
+/* ── nav ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:28px 56px;opacity:0;transition:opacity .6s}
+nav.show{opacity:1}
+.nav-logo{font-family:var(--serif);font-size:15px;color:var(--text);text-decoration:none;cursor:pointer}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:lowercase;transition:color .3s;cursor:pointer}
+.nav-links a:hover{color:var(--text)}
+.nav-status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.status-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.nav-back{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;letter-spacing:.1em;text-decoration:none;text-transform:lowercase;transition:color .3s;cursor:pointer}
+.nav-back:hover{color:var(--accent)}
+.nav-back svg{transition:transform .3s}
+.nav-back:hover svg{transform:translateX(-4px)}
+
+/* ── pages ── */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ── home hero ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 56px 80px;position:relative;overflow:hidden}
+.hero-eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:lowercase;margin-bottom:24px;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero-title{font-family:var(--serif);font-size:clamp(52px,7vw,96px);line-height:1;font-weight:400}
+.hero-hline{display:block;opacity:0;transform:translateY(60px);animation:slideUp .9s forwards}
+.hero-hline:nth-child(1){animation-delay:.5s}
+.hero-hline:nth-child(2){animation-delay:.65s}
+.hero-hline:nth-child(3){animation-delay:.8s}
+.hero-hline em{font-style:italic;color:var(--muted)}
+.cycle-wrap{display:inline-block;overflow:hidden;vertical-align:bottom;height:1em;line-height:1}
+.cycle-track{display:flex;flex-direction:column}
+.cycle-track span{display:block;height:1em;line-height:1;color:var(--accent);white-space:nowrap}
+.hero-scroll-ind{position:absolute;bottom:48px;right:56px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s 1.4s forwards}
+.hero-scroll-ind span{font-size:10px;letter-spacing:.14em;color:var(--muted);writing-mode:vertical-rl;text-transform:lowercase}
+.scroll-anim-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollAnim 2.2s 1.5s infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes slideUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{to{opacity:1}}
+
+/* ── projects ── */
+.projects-section{padding:120px 56px}
+.section-label{font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:lowercase;margin-bottom:64px;display:flex;align-items:center;gap:12px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--muted)}
+.projects-list{border-top:1px solid var(--border)}
+.project-row{display:flex;align-items:center;padding:28px 0;border-bottom:1px solid var(--border);cursor:pointer;position:relative;overflow:hidden;text-decoration:none;color:inherit;transition:padding-left .4s}
+.project-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--surface);transition:width .4s cubic-bezier(.4,0,.2,1);z-index:0}
+.project-row:hover::before{width:100%}
+.project-row:hover{padding-left:20px}
+.project-year{font-size:12px;color:var(--muted);width:60px;flex-shrink:0;position:relative;z-index:1}
+.project-cat{font-size:11px;letter-spacing:.1em;color:var(--muted);width:180px;flex-shrink:0;text-transform:lowercase;position:relative;z-index:1}
+.project-name{font-family:var(--serif);font-size:clamp(22px,3vw,36px);flex:1;position:relative;z-index:1}
+.project-arrow{font-size:20px;color:var(--accent);opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s;position:relative;z-index:1}
+.project-row:hover .project-arrow{opacity:1;transform:translateX(0)}
+
+/* floating preview */
+#project-preview{position:fixed;top:0;left:0;width:320px;height:220px;pointer-events:none;z-index:8000;border-radius:12px;overflow:hidden;opacity:0;transform:scale(.88) rotate(-2deg);transition:opacity .35s cubic-bezier(.4,0,.2,1),transform .35s cubic-bezier(.4,0,.2,1);box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+#project-preview.visible{opacity:1;transform:scale(1) rotate(0deg)}
+.img-slot{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .4s cubic-bezier(.4,0,.2,1)}
+.img-slot.active{opacity:1}
+.preview-label{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.6);text-transform:lowercase}
+
+/* about */
+.about-section{padding:120px 56px;border-top:1px solid var(--border)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-text{font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);line-height:1.4}
+.about-text em{font-style:italic;color:var(--muted)}
+.about-meta{display:flex;flex-direction:column;gap:28px}
+.meta-label{font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:lowercase;margin-bottom:8px}
+.meta-value{font-size:15px}
+.meta-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.meta-list li{font-size:14px;display:flex;align-items:center;gap:8px}
+.meta-list li::before{content:'';width:4px;height:4px;background:var(--accent);border-radius:50%;flex-shrink:0}
+.contact-section{padding:120px 56px;border-top:1px solid var(--border)}
+.contact-big{font-family:var(--serif);font-size:clamp(36px,5vw,72px);line-height:1.1;margin-bottom:48px}
+.contact-big em{font-style:italic;color:var(--muted)}
+.contact-link{display:inline-flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.08em;color:var(--muted);text-decoration:none;text-transform:lowercase;border-bottom:1px solid var(--border);padding-bottom:12px;transition:color .3s,border-color .3s}
+.contact-link:hover{color:var(--accent);border-color:var(--accent)}
+footer{padding:40px 56px;border-top:1px solid var(--border);display:flex;justify-content:space-between}
+footer span{font-size:12px;color:var(--muted);letter-spacing:.06em}
+
+/* ── project pages ── */
+.proj-hero{height:100vh;display:grid;grid-template-rows:1fr auto;padding:0 56px 64px;position:relative;overflow:hidden}
+.proj-hero-bg{position:absolute;inset:0;z-index:0}
+.proj-hero-gradient{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,.1) 0%,rgba(10,10,10,.4) 60%,rgba(10,10,10,1) 100%)}
+.proj-hero-meta{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;align-self:end}
+.proj-hero-tag{font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:lowercase;margin-bottom:20px;opacity:0;animation:fadeUp .7s .3s forwards}
+.proj-hero-title{font-family:var(--serif);font-size:clamp(44px,6vw,88px);line-height:1;font-weight:400;opacity:0;animation:fadeUp .9s .45s forwards}
+.proj-hero-title em{font-style:italic;color:var(--muted2,#888)}
+.proj-hero-right{text-align:right;display:flex;flex-direction:column;gap:6px;opacity:0;animation:fadeUp .7s .6s forwards}
+.proj-stat{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.proj-stat strong{display:block;font-size:14px;font-weight:400;color:var(--text);margin-bottom:2px}
+.proj-scroll-cue{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeUp .8s 1s forwards;z-index:1}
+.proj-scroll-cue span{font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:lowercase}
+.proj-scroll-line{width:1px;height:56px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollAnim 2.2s 1.2s infinite}
+.overview-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ov-item{padding:40px;background:var(--bg)}
+.ov-label{font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:lowercase;margin-bottom:10px}
+.ov-value{font-size:15px;line-height:1.4}
+.proj-content{max-width:1100px;margin:0 auto;padding:0 56px}
+.proj-section{padding:100px 0;border-bottom:1px solid var(--border)}
+.proj-section:last-child{border-bottom:none}
+/* section label — bigger, more presence */
+.s-label{
+  font-size:13px;letter-spacing:.18em;color:var(--muted2);
+  text-transform:lowercase;margin-bottom:56px;
+  display:flex;align-items:center;gap:16px;
+  font-weight:400;
+}
+.s-label::before{content:'';width:32px;height:1px;background:var(--muted2)}
+.s-label strong{color:var(--accent);font-weight:400}
+/* my role block */
+.my-role-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.my-role-title{font-family:var(--serif);font-size:clamp(22px,2.2vw,32px);line-height:1.3;margin-bottom:24px}
+.my-role-title em{font-style:italic;color:var(--muted)}
+.my-role-body{font-size:15px;line-height:1.8;color:var(--muted);display:flex;flex-direction:column;gap:16px}
+.role-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.role-tag{padding:8px 16px;border:1px solid var(--border);border-radius:100px;font-size:12px;letter-spacing:.08em;color:var(--muted2);text-transform:lowercase;transition:border-color .3s,color .3s}
+.role-tag:hover{border-color:var(--accent);color:var(--accent)}
+/* what changed section */
+.what-changed{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.change-item{padding:40px;background:var(--surface);border:1px solid var(--border);border-radius:4px}
+.change-from{font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:lowercase;margin-bottom:12px}
+.change-before{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.change-after-label{font-size:12px;letter-spacing:.1em;color:var(--accent);text-transform:lowercase;margin-bottom:12px}
+.change-after{font-size:14px;color:var(--text);line-height:1.6}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.intro-big{font-family:var(--serif);font-size:clamp(26px,2.6vw,38px);line-height:1.35}
+.intro-big em{font-style:italic;color:var(--muted)}
+.intro-body{font-size:15px;line-height:1.8;color:var(--muted);display:flex;flex-direction:column;gap:20px}
+.img-full{width:100%;aspect-ratio:16/9;border-radius:4px;overflow:hidden;position:relative}
+.img-ph{width:100%;height:100%;position:relative;overflow:hidden}
+.img-ph-inner{position:absolute;inset:0}
+.img-ph-label{position:absolute;bottom:20px;left:24px;font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.3);text-transform:lowercase}
+.img-cross{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.img-cross-line{width:60px;height:1px;background:rgba(201,242,64,.25)}
+.img-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.img-col{aspect-ratio:4/3;border-radius:4px;overflow:hidden;position:relative}
+.img-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.img-3col .img-col{aspect-ratio:3/4}
+.insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.insight-card{padding:36px;background:var(--surface);border:1px solid var(--border);border-radius:4px;display:flex;flex-direction:column;gap:16px;transition:border-color .3s,transform .4s}
+.insight-card:hover{border-color:rgba(201,242,64,.25);transform:translateY(-4px)}
+.insight-num{font-family:var(--serif);font-size:42px;color:var(--accent);line-height:1}
+.insight-title{font-size:14px;font-weight:500}
+.insight-body{font-size:13px;line-height:1.7;color:var(--muted)}
+.process-steps{display:flex;flex-direction:column}
+.process-step{display:grid;grid-template-columns:80px 1fr 1fr;gap:40px;padding:40px 0;border-bottom:1px solid var(--border);align-items:start}
+.process-step:last-child{border-bottom:none}
+.step-num{font-family:var(--serif);font-size:13px;color:var(--muted);padding-top:4px}
+.step-title{font-family:var(--serif);font-size:clamp(18px,2vw,26px);line-height:1.2}
+.step-body{font-size:14px;line-height:1.75;color:var(--muted)}
+.pullquote{padding:80px 56px;text-align:center;border-bottom:1px solid var(--border);border-top:1px solid var(--border)}
+.pullquote blockquote{font-family:var(--serif);font-size:clamp(24px,3vw,44px);line-height:1.3;font-style:italic;max-width:800px;margin:0 auto}
+.pullquote cite{display:block;margin-top:24px;font-size:12px;letter-spacing:.1em;color:var(--muted);font-style:normal;text-transform:lowercase}
+.outcomes-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.outcome-item{padding:40px;background:var(--surface);border:1px solid var(--border);border-radius:4px}
+.outcome-num{font-family:var(--serif);font-size:56px;line-height:1;color:var(--accent);margin-bottom:12px}
+.outcome-label{font-size:13px;color:var(--muted);line-height:1.5}
+.next-proj{padding:120px 56px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);cursor:pointer;transition:background .4s}
+.next-proj:hover{background:var(--surface)}
+.next-proj-label{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:lowercase;margin-bottom:16px}
+.next-proj-title{font-family:var(--serif);font-size:clamp(28px,4vw,56px);line-height:1}
+.next-arrow{font-size:48px;color:var(--accent);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.next-proj:hover .next-arrow{transform:translateX(12px)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .85s cubic-bezier(.4,0,.2,1),transform .85s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+
+/* noise */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z-index:9990;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<!-- scroll pill -->
+<div id="scroll-pill">
+  <div class="pill-dot"></div>
+  scroll
+</div>
+
+<div id="transition-overlay"></div>
+<div id="intro-curtain"></div>
+
+<!-- ════════════ INTRO ════════════ -->
+<div id="intro">
+  <div id="intro-sticky">
+    <div id="intro-glow"></div>
+
+    <!-- scene 1: welcome -->
+    <div class="scene" id="s1">
+      <div class="s1-greeting">hey, welcome</div>
+      <div class="s1-main">I'm <em>Itamar.</em><br>I design things<br>that matter.</div>
+      <div class="s1-sub">product design · tel aviv · 9+ years</div>
+    </div>
+
+    <!-- scene 2: photo + name -->
+    <div class="scene" id="s2">
+      <div class="photo-wrap">
+        <div class="photo-ph">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="24" r="12" stroke="white" stroke-width="1.5"/>
+            <path d="M8 56c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="s2-text">
+        <div class="s2-name">Itamar<br>Ben <em>Shushan</em></div>
+        <div class="s2-role">product design group manager · monday.com</div>
+        <div class="s2-badge">
+          <div class="s2-badge-dot"></div>
+          open to new roles
+        </div>
+      </div>
+    </div>
+
+    <!-- scene 3: about sentences -->
+    <div class="scene" id="s3">
+      <div class="s3-line" id="s3l1"><span class="s3-line-inner">I lead design teams,</span></div>
+      <div class="s3-line" id="s3l2"><span class="s3-line-inner">shape <em>platform strategy,</em></span></div>
+      <div class="s3-line" id="s3l3"><span class="s3-line-inner">and turn <span class="s3-accent">complex systems</span></span></div>
+      <div class="s3-line" id="s3l4"><span class="s3-line-inner">into interfaces that <em>feel effortless.</em></span></div>
+    </div>
+
+    <!-- scene 4: stats -->
+    <div class="scene" id="s4">
+      <div class="s4-stat">
+        <div class="s4-num">9+</div>
+        <div class="s4-label">years designing</div>
+      </div>
+      <div class="s4-divider"></div>
+      <div class="s4-stat">
+        <div class="s4-num">5</div>
+        <div class="s4-label">designers led</div>
+      </div>
+      <div class="s4-divider"></div>
+      <div class="s4-stat">
+        <div class="s4-num">∞</div>
+        <div class="s4-label">problems solved</div>
+      </div>
+    </div>
+
+    <!-- scene 5: enter -->
+    <div class="scene" id="s5">
+      <div class="s5-text">here's <em>my work.</em></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════ PORTFOLIO ════════════ -->
+<div id="portfolio">
+
+  <!-- floating preview -->
+  <div id="project-preview">
+    <div class="img-slot" id="slot-0" style="background:linear-gradient(135deg,#1a1a2e,#0f3460)"></div>
+    <div class="img-slot" id="slot-1" style="background:linear-gradient(135deg,#0d1f0d,#2d7a2d)"></div>
+    <div class="img-slot" id="slot-2" style="background:linear-gradient(135deg,#08080f,#1a1a3a)"></div>
+    <div class="img-slot" id="slot-3" style="background:linear-gradient(135deg,#1f0d05,#7a4a20)"></div>
+    <div class="img-slot" id="slot-4" style="background:linear-gradient(135deg,#0a0f1a,#2a3a6a)"></div>
+    <div class="preview-label" id="preview-label"></div>
+  </div>
+
+  <nav id="main-nav">
+    <span class="nav-logo" onclick="navigateTo('home')">Itamar Ben Shushan</span>
+    <ul class="nav-links" id="nav-links">
+      <li><a onclick="navigateTo('home','#projects')">projects</a></li>
+      <li><a onclick="navigateTo('home','#about')">about</a></li>
+      <li><a onclick="navigateTo('home','#contact')">contact</a></li>
+    </ul>
+    <div class="nav-status" id="nav-status">
+      <div class="status-dot"></div>
+      <span>open to new roles</span>
+    </div>
+    <span class="nav-back" id="nav-back" style="display:none" onclick="navigateTo('home')">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg>
+      all projects
+    </span>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <section class="hero">
+      <p class="hero-eyebrow">product design group manager · monday.com</p>
+      <h1 class="hero-title">
+        <span class="hero-hline">designing</span>
+        <span class="hero-hline"><em>experiences</em> that</span>
+        <span class="hero-hline">
+          <span class="cycle-wrap">
+            <span class="cycle-track" id="cycleTrack">
+              <span>move people.</span>
+              <span>scale teams.</span>
+              <span>solve hard things.</span>
+              <span>feel effortless.</span>
+            </span>
+          </span>
+        </span>
+      </h1>
+      <div class="hero-scroll-ind">
+        <div class="scroll-anim-line"></div>
+        <span>scroll</span>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+      <div class="section-label reveal">selected work</div>
+      <div class="projects-list">
+        <div class="project-row reveal rd1" data-project="0">
+          <span class="project-year">2025</span>
+          <span class="project-cat">AI · Platform Design</span>
+          <span class="project-name">monday.com — The AI Platform</span>
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-row reveal rd2" data-project="1">
+          <span class="project-year">2025</span>
+          <span class="project-cat">Design Vision · Film</span>
+          <span class="project-name">Jazz UI — Three Principles</span>
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-row reveal rd3" data-project="2">
+          <span class="project-year">2025</span>
+          <span class="project-cat">Vision · AI · Templates</span>
+          <span class="project-name">Beyond Templates</span>
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-row reveal" data-project="3">
+          <span class="project-year">2023</span>
+          <span class="project-cat">Branding · Identity</span>
+          <span class="project-name">Project Title 04</span>
+          <span class="project-arrow">↗</span>
+        </div>
+        <div class="project-row reveal" data-project="4">
+          <span class="project-year">2022</span>
+          <span class="project-cat">Design Systems</span>
+          <span class="project-name">Project Title 05</span>
+          <span class="project-arrow">↗</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="section-label reveal">.about</div>
+      <div class="about-grid">
+        <div class="about-text reveal">I build experiences that <em>bring real value</em> to people — leading design teams, shaping platform strategy, and turning complex systems into interfaces that feel effortless.</div>
+        <div class="about-meta reveal rd2">
+          <div><div class="meta-label">currently</div><div class="meta-value">Product Design Group Manager · monday.com</div></div>
+          <div><div class="meta-label">experience</div><div class="meta-value">9+ years in product design</div></div>
+          <div><div class="meta-label">expertise</div><ul class="meta-list"><li>Product & UX Design</li><li>Design Systems</li><li>Team Leadership</li><li>Platform Strategy</li><li>Cross-company Experiences</li></ul></div>
+          <div><div class="meta-label">based in</div><div class="meta-value">Tel Aviv, Israel</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="section-label reveal">.say hello</div>
+      <div class="contact-big reveal">open to my next role<br><em>in designing the future.</em></div>
+      <div class="reveal rd1"><a href="https://www.linkedin.com/in/itamar-ben-shushan-74160012b/" target="_blank" class="contact-link">linkedin ↗</a></div>
+    </section>
+
+    <footer><span>Itamar Ben Shushan · 2025</span><span>product design · tel aviv</span></footer>
+  </div>
+
+  <!-- PROJECT 0 — monday.com AI Platform -->
+  <div class="page" id="page-project-0">
+    <section class="proj-hero">
+      <div class="proj-hero-bg">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#080c14 0%,#0d1a2e 40%,#0a1020 100%)"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(201,242,64,.06),transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(30,80,200,.12),transparent 50%)"></div>
+        <div class="proj-hero-gradient"></div>
+      </div>
+      <div class="proj-scroll-cue"><div class="proj-scroll-line"></div><span>scroll</span></div>
+      <div class="proj-hero-meta">
+        <div>
+          <div class="proj-hero-tag">AI · Platform Design · Navigation · 2025</div>
+          <h1 class="proj-hero-title">monday.com<br><em>The AI</em><br>Platform</h1>
+        </div>
+        <div class="proj-hero-right">
+          <div class="proj-stat"><strong>monday.com</strong>Company</div>
+          <div class="proj-stat"><strong>Live in product</strong>Status</div>
+          <div class="proj-stat"><strong>Design Lead &amp; Research</strong>Role</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="overview-strip reveal">
+      <div class="ov-item"><div class="ov-label">The shift</div><div class="ov-value">From managing work to agents doing the work for you</div></div>
+      <div class="ov-item"><div class="ov-label">My role</div><div class="ov-value">Led design &amp; research for AI navigation &amp; agent surfaces</div></div>
+      <div class="ov-item"><div class="ov-label">Scale</div><div class="ov-value">977K eligible users · 356K on new layout · 35% opt-in</div></div>
+      <div class="ov-item"><div class="ov-label">Impact</div><div class="ov-value">Agents created ×15 · Sidekick users ×2.3 vs pre-launch</div></div>
+    </div>
+
+    <div class="proj-content">
+
+      <!-- CONTEXT -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.the shift</strong></div>
+        <div class="intro-grid">
+          <div class="intro-big reveal">How do you move a product from <em>managing work</em> to a platform where <em>agents do the work for you?</em></div>
+          <div class="intro-body reveal rd2">
+            <p>monday.com was at an inflection point. The product had been built around humans organising their work — boards, tasks, timelines. But the world was moving toward AI agents that could act autonomously alongside you.</p>
+            <p>The challenge wasn't just adding an AI feature. It was rethinking the entire information hierarchy and structure of the platform to make space for a new kind of actor: the agent.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO IMAGE — real product screenshot -->
+      <div class="proj-section" style="padding-top:0;border-bottom:none">
+        <div class="img-full reveal">
+          <img src="assets/img-nav-behavior.png" alt="Users Navigation Behavior — new monday.com layout with agents" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:4px">
+        </div>
+      </div>
+
+      <!-- MY ROLE -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.my role</strong></div>
+        <div class="my-role-grid">
+          <div class="reveal">
+            <div class="my-role-title">Design lead &amp; researcher —<br><em>from the first question to the shipped product.</em></div>
+            <div class="role-tags">
+              <span class="role-tag">UX research</span>
+              <span class="role-tag">interaction design</span>
+              <span class="role-tag">navigation architecture</span>
+              <span class="role-tag">AI prototyping</span>
+              <span class="role-tag">user interviews</span>
+              <span class="role-tag">design strategy</span>
+            </div>
+          </div>
+          <div class="my-role-body reveal rd2">
+            <p>I owned the design end-to-end — from running research sessions and synthesising insights, to defining the interaction model and shipping the final product. No handoffs between research and design; I held the whole thread.</p>
+            <p>Given the pace of the project, I leaned heavily on AI tools to prototype and explore directions faster than traditional methods would allow. This let me put real-feeling concepts in front of users within hours of a research session — and iterate before the insight went cold.</p>
+            <p>The result was a tighter loop between learning and building than I'd ever worked with before.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESEARCH -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.discovery</strong></div>
+        <div class="insights-grid">
+          <div class="insight-card reveal rd1">
+            <div class="insight-num">Zoom<br><span style="font-size:22px">&amp; Live</span></div>
+            <div class="insight-title">Dozens of user sessions</div>
+            <div class="insight-body">We sat with users in their natural work environment — watching how they actually use the system, not just what they say they do. The gap between the two was the entire project.</div>
+          </div>
+          <div class="insight-card reveal rd2">
+            <div class="insight-num">3</div>
+            <div class="insight-title">Mental models we had to reconcile</div>
+            <div class="insight-body">Users thought about their work in patterns — not by product or team structure. The existing navigation forced a mismatch between how they worked and how the product was organised.</div>
+          </div>
+          <div class="insight-card reveal rd3">
+            <div class="insight-num">AI?</div>
+            <div class="insight-title">Adoption was the real blocker</div>
+            <div class="insight-body">Agents existed in the product, but users didn't trust or reach them naturally. We studied exactly why — and what it would take to pull them into everyday workflows.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESEARCH IMAGES -->
+      <div class="proj-section" style="padding-top:0">
+        <div class="img-2col reveal">
+          <div class="img-col">
+            <div class="img-ph" style="height:100%">
+              <div class="img-ph-inner" style="background:linear-gradient(160deg,#0d1a2e,#162840)"></div>
+              <span class="img-ph-label">zoom research session</span>
+            </div>
+          </div>
+          <div class="img-col">
+            <div class="img-ph" style="height:100%">
+              <div class="img-ph-inner" style="background:linear-gradient(160deg,#111408,#1e2010)"></div>
+              <span class="img-ph-label">user patterns &amp; gaps mapping</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /proj-content -->
+
+    <!-- PULL QUOTE -->
+    <div class="pullquote reveal">
+      <blockquote>"People weren't avoiding agents because they didn't want help — they just couldn't find them when it mattered."</blockquote>
+      <cite>— key insight, user research synthesis</cite>
+    </div>
+
+    <div class="proj-content">
+
+      <!-- THE PROBLEMS -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.the problems we solved</strong></div>
+        <div class="process-steps">
+          <div class="process-step reveal">
+            <div class="step-num">01</div>
+            <div class="step-title">Building for a world that doesn't exist yet</div>
+            <div class="step-body">We were designing for a product category with no established patterns. No playbook, no prior art to copy. We had to invent the interaction model for AI agents living inside a work management platform — and make it feel natural to people who'd never used one.</div>
+          </div>
+          <div class="process-step reveal rd1">
+            <div class="step-num">02</div>
+            <div class="step-title">Information chaos at scale</div>
+            <div class="step-body">Users were drowning in data. Boards, automations, views, dashboards — everything lived at the same level of the hierarchy. We restructured the product around actual usage patterns, not around teams or product lines. This alone changed how people moved through the system.</div>
+          </div>
+          <div class="process-step reveal rd2">
+            <div class="step-num">03</div>
+            <div class="step-title">Agents need a home — and multiple doors</div>
+            <div class="step-body">The redesign introduced a new navigation layer that surfaces agents contextually — right next to the work they're relevant to. Multiple entry points, zero friction. You don't go looking for the agent; it's already where you are.</div>
+          </div>
+          <div class="process-step reveal rd3">
+            <div class="step-num">04</div>
+            <div class="step-title">AI-assisted prototyping for impossible speed</div>
+            <div class="step-body">With a project moving this fast, traditional wireframing would have killed momentum. I used AI tools to generate and test interaction concepts within hours of a research session — putting near-real prototypes in front of users before the insight had a chance to go cold.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIDE IMAGE — agents potential -->
+      <div class="proj-section" style="padding-top:0">
+        <div class="img-full reveal" style="aspect-ratio:21/9">
+          <img src="assets/img-agents-funnel.png" alt="We see big potential in bringing more users to agents value" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:4px">
+        </div>
+      </div>
+
+      <!-- WHAT CHANGED -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.what changed</strong></div>
+        <div class="what-changed">
+          <div class="change-item reveal rd1">
+            <div class="change-from">before</div>
+            <div class="change-before">Navigation organised by product area and team. Agents buried deep, hard to find, easy to ignore.</div>
+            <div class="change-after-label">after</div>
+            <div class="change-after">Navigation reorganised around how people actually work. Agents surfaced contextually — accessible from multiple points alongside your existing workflow.</div>
+          </div>
+          <div class="change-item reveal rd2">
+            <div class="change-from">before</div>
+            <div class="change-before">Users knew agents existed but rarely engaged. Adoption was low and the path to using them was unclear.</div>
+            <div class="change-after-label">after</div>
+            <div class="change-after">Agents feel like a natural part of the product — not a separate feature to hunt down. The platform now actively encourages you toward them.</div>
+          </div>
+          <div class="change-item reveal rd3">
+            <div class="change-from">before</div>
+            <div class="change-before">Information hierarchy reflected internal team structure, not user mental models.</div>
+            <div class="change-after-label">after</div>
+            <div class="change-after">Structure built around usage patterns and real workflows. The product finally speaks the user's language.</div>
+          </div>
+          <div class="change-item reveal rd4">
+            <div class="change-from">before</div>
+            <div class="change-before">Design iteration was slow — research insights lost momentum before they could be tested.</div>
+            <div class="change-after-label">after</div>
+            <div class="change-after">AI-assisted prototyping compressed the research-to-test loop from days to hours. Faster learning, better decisions.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-COL: AGENT SURFACES -->
+      <div class="proj-section" style="padding-top:0">
+        <div class="img-3col reveal">
+          <div class="img-col">
+            <div class="img-ph" style="height:100%">
+              <div class="img-ph-inner" style="background:linear-gradient(180deg,#0a1020,#0d1a30)"></div>
+              <span class="img-ph-label">agent surface · context 1</span>
+            </div>
+          </div>
+          <div class="img-col">
+            <div class="img-ph" style="height:100%">
+              <div class="img-ph-inner" style="background:linear-gradient(180deg,#0c1a10,#102018)"></div>
+              <span class="img-ph-label">agent surface · context 2</span>
+            </div>
+          </div>
+          <div class="img-col">
+            <div class="img-ph" style="height:100%">
+              <div class="img-ph-inner" style="background:linear-gradient(180deg,#14100a,#201808)"></div>
+              <span class="img-ph-label">agent surface · context 3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTCOMES — REAL NUMBERS -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.outcomes</strong></div>
+        <div class="outcomes-grid">
+          <div class="outcome-item reveal rd1">
+            <div class="outcome-num">×15</div>
+            <div class="outcome-label">Agents created per week vs pre-launch average — the single biggest signal that the new structure worked</div>
+          </div>
+          <div class="outcome-item reveal rd2">
+            <div class="outcome-num">×2.3</div>
+            <div class="outcome-label">Sidekick weekly active users vs pre-launch — people finally finding and using AI tools they couldn't reach before</div>
+          </div>
+          <div class="outcome-item reveal rd3">
+            <div class="outcome-num">356K</div>
+            <div class="outcome-label">Users on the new layout out of 977K eligible — 35% opt-in rate within the rollout window</div>
+          </div>
+          <div class="outcome-item reveal rd4">
+            <div class="outcome-num">54%</div>
+            <div class="outcome-label">Of all agents created actually ran successfully — proving the new entry points brought in users who were genuinely ready to act</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATA SCREENSHOTS -->
+      <div class="proj-section" style="padding-top:0">
+        <div class="img-2col reveal">
+          <div class="img-col" style="aspect-ratio:16/10">
+            <img src="assets/img-release-status.png" alt="Release Status — 977K eligible users, 35% opt-in rate" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+          <div class="img-col" style="aspect-ratio:16/10">
+            <img src="assets/img-ai-usage.png" alt="Weekly AI Tool Usage — Agents ×15, Sidekick ×2.3" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+      </div>
+
+      <div class="proj-section" style="padding-top:0">
+        <div class="img-2col reveal">
+          <div class="img-col" style="aspect-ratio:16/10">
+            <img src="assets/img-nav-behavior.png" alt="Users Navigation Behavior — Logo clicks +211%, Top Bar Search +95%" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+          <div class="img-col" style="aspect-ratio:16/10">
+            <img src="assets/img-agents-funnel.png" alt="Agents adoption funnel — big potential in bringing more users to agent value" style="width:100%;height:100%;object-fit:cover;display:block">
+          </div>
+        </div>
+      </div>
+
+      <!-- FINAL REFLECTION -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.what this means</strong></div>
+        <div class="intro-grid">
+          <div class="intro-big reveal">People weren't afraid of agents. They just <em>couldn't find them.</em></div>
+          <div class="intro-body reveal rd2">
+            <p>The numbers tell the clearest story: once we restructured the product so agents lived alongside your work — not buried in a separate menu — adoption exploded. Agents created per week went up 15×. Not because the agents got better. Because people could finally reach them.</p>
+            <p>Navigation behavior confirmed it too. Logo clicks up 211%, Top Bar Search up 95%, new workspace creation up 20% — users were exploring more freely. The structure was working.</p>
+            <p>The opt-out rate stayed below 3% across all segments. Once people experienced the new layout, they stayed.</p>
+          </div>
+        </div>
+      </div><!-- /final reflection -->
+
+    </div><!-- /proj-content -->
+
+    <div class="next-proj" onclick="navigateTo('project',1)">
+      <div><div class="next-proj-label">next project</div><div class="next-proj-title">Project Title 02</div></div>
+      <div class="next-arrow">↗</div>
+    </div>
+  </div>
+
+  <!-- PROJECT 1 — Jazz UI / Design Principles -->
+  <div class="page" id="page-project-1">
+
+    <!-- HERO -->
+    <section class="proj-hero">
+      <div class="proj-hero-bg">
+        <div style="position:absolute;inset:0;background:#000"></div>
+        <!-- animated line art inspired by the deck's visual language -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.5" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <path d="M-100 700 Q400 200 750 450 Q1100 700 1600 100" stroke="#4444ff" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <path d="M-100 720 Q400 220 750 470 Q1100 720 1600 120" stroke="#4444ff" stroke-width="1.2" fill="none" opacity="0.5"/>
+          <path d="M-100 740 Q400 240 750 490 Q1100 740 1600 140" stroke="#5555ff" stroke-width="1" fill="none" opacity="0.45"/>
+          <path d="M-100 760 Q400 260 750 510 Q1100 760 1600 160" stroke="#5555ff" stroke-width="1" fill="none" opacity="0.4"/>
+          <path d="M-100 780 Q400 280 750 530 Q1100 780 1600 180" stroke="#6666ff" stroke-width="0.8" fill="none" opacity="0.35"/>
+          <path d="M-100 800 Q400 300 750 550 Q1100 800 1600 200" stroke="#6666ff" stroke-width="0.8" fill="none" opacity="0.3"/>
+          <path d="M-100 820 Q400 320 750 570 Q1100 820 1600 220" stroke="#7777ff" stroke-width="0.6" fill="none" opacity="0.25"/>
+          <path d="M-100 840 Q400 340 750 590 Q1100 840 1600 240" stroke="#7777ff" stroke-width="0.6" fill="none" opacity="0.2"/>
+          <!-- stars -->
+          <circle cx="200" cy="150" r="1" fill="white" opacity="0.4"/>
+          <circle cx="450" cy="80" r="1.2" fill="white" opacity="0.3"/>
+          <circle cx="900" cy="200" r="1" fill="white" opacity="0.35"/>
+          <circle cx="1100" cy="120" r="0.8" fill="white" opacity="0.4"/>
+          <circle cx="1300" cy="300" r="1" fill="white" opacity="0.3"/>
+          <circle cx="650" cy="350" r="0.8" fill="white" opacity="0.25"/>
+          <circle cx="300" cy="400" r="1" fill="white" opacity="0.3"/>
+          <circle cx="800" cy="100" r="1.2" fill="white" opacity="0.35"/>
+        </svg>
+        <div class="proj-hero-gradient"></div>
+      </div>
+      <div class="proj-scroll-cue"><div class="proj-scroll-line"></div><span>scroll</span></div>
+      <div class="proj-hero-meta">
+        <div>
+          <div class="proj-hero-tag">Design Vision · Company Kickoff · 2025</div>
+          <h1 class="proj-hero-title">Jazz UI —<br><em>Three</em><br>Principles</h1>
+        </div>
+        <div class="proj-hero-right">
+          <div class="proj-stat"><strong>monday.com</strong>Company</div>
+          <div class="proj-stat"><strong>4,000 people</strong>Audience</div>
+          <div class="proj-stat"><strong>Design Lead</strong>Role</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW STRIP -->
+    <div class="overview-strip reveal">
+      <div class="ov-item"><div class="ov-label">The brief</div><div class="ov-value">Define how monday.com designers should think and design in the AI era</div></div>
+      <div class="ov-item"><div class="ov-label">The output</div><div class="ov-value">Three 1-minute films — one per principle — shown at company kickoff</div></div>
+      <div class="ov-item"><div class="ov-label">My role</div><div class="ov-value">Led design & direction — concept, flows, animation collaboration</div></div>
+      <div class="ov-item"><div class="ov-label">Team</div><div class="ov-value">4 designers · 2 animators · senior leadership</div></div>
+    </div>
+
+    <div class="proj-content">
+
+      <!-- CONTEXT -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.the moment</strong></div>
+        <div class="intro-grid">
+          <div class="intro-big reveal">When the world changes faster than your team can absorb, you don't write <em>guidelines</em> — you tell a story.</div>
+          <div class="intro-body reveal rd2">
+            <p>monday.com was entering its most significant transformation since launch. The shift from a work management platform to an AI-native product demanded a new visual language — not just for users, but for the designers building it.</p>
+            <p>The question wasn't "what should the product look like?" It was "how should 400 designers across monday.com <em>think</em> going into this year?" I was asked to answer that question — and make it land in front of 4,000 people at the company kickoff.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO IMAGE — kickoff -->
+      <div class="proj-section" style="padding-top:0;border-bottom:none">
+        <div class="img-full reveal">
+          <img src="assets/img-kickoff.jpg" alt="monday.com Builders Kickoff 2026 · TLV" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:4px">
+        </div>
+      </div>
+
+      <!-- MY ROLE -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.my role</strong></div>
+        <div class="my-role-grid">
+          <div class="reveal">
+            <div class="my-role-title">Design lead, director &amp; collaborator —<br><em>from vision to the final frame.</em></div>
+            <div class="role-tags">
+              <span class="role-tag">design direction</span>
+              <span class="role-tag">concept development</span>
+              <span class="role-tag">motion design collaboration</span>
+              <span class="role-tag">stakeholder alignment</span>
+              <span class="role-tag">visual storytelling</span>
+              <span class="role-tag">leadership presentation</span>
+            </div>
+          </div>
+          <div class="my-role-body reveal rd2">
+            <p>I led a team of 4 designers working closely with senior monday.com leadership to imagine what the future of the product should look like — and feel like. The goal wasn't to spec features. It was to create shared inspiration: something that would make designers across the company feel the direction in their gut, not just read it in a doc.</p>
+            <p>I defined the three principles, designed the three flows from scratch, and worked directly with animators to bring each one to life as a 60-second film. The films were the deliverable — designed to be played on the main stage and live in designers' heads long after.</p>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /proj-content -->
+
+    <!-- PULL QUOTE — full bleed -->
+    <div class="pullquote reveal">
+      <blockquote>"We didn't want a document. We wanted designers to <em>feel</em> where we were going."</blockquote>
+      <cite>— the brief behind Jazz UI</cite>
+    </div>
+
+    <div class="proj-content">
+
+      <!-- THE THREE PRINCIPLES — each as its own act -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.three principles</strong></div>
+        <div class="intro-grid" style="margin-bottom:80px">
+          <div class="intro-big reveal">Three films. Three ideas. One direction for <em>everything we build.</em></div>
+          <div class="intro-body reveal rd2">
+            <p>Each principle got its own world — its own aesthetic, its own story, its own 60-second film. Together they formed a complete manifesto for how monday.com should think about design in the AI era.</p>
+            <p>The process: ideate the principle with leadership → design a flow that <em>shows</em> it, not explains it → work with animators to give it motion and life → present on stage.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PRINCIPLE 01 — full bleed act -->
+    <div style="background:#050510;padding:100px 0;border-top:1px solid #1a1a3a;border-bottom:1px solid #1a1a3a">
+      <div class="proj-content">
+        <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:56px" class="reveal">
+          <span style="font-family:'DM Serif Display',serif;font-size:clamp(80px,10vw,140px);line-height:1;color:#1a1a3a;font-weight:400">01</span>
+          <div>
+            <div style="font-size:11px;letter-spacing:.18em;color:#4444aa;text-transform:lowercase;margin-bottom:8px">principle one</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,52px);line-height:1.1;font-weight:400;color:#e8e4dc">Proactive<br><em style="font-style:italic;color:#6666cc">Generative UI</em></div>
+          </div>
+        </div>
+        <div class="intro-grid" style="margin-bottom:60px">
+          <div class="intro-big reveal" style="font-size:clamp(20px,2vw,28px)">The interface doesn't wait for you. <em>It reads the moment</em> and generates exactly what you need — before you ask.</div>
+          <div class="intro-body reveal rd2">
+            <p>Instead of a static product that users navigate, we imagined an interface that responds to context. When you arrive, it's already been built for you — the agent knows your role, your active work, your next likely need.</p>
+            <p>The film shows a user entering monday.com and being greeted by an agent that has already arranged their workspace. The UI didn't load — it was <em>generated</em>.</p>
+          </div>
+        </div>
+        <!-- video placeholder -->
+        <div class="reveal">
+          <div style="width:100%;aspect-ratio:16/9;background:#0a0a20;border-radius:12px;border:1px solid #2a2a4a;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px">
+            <div style="width:72px;height:72px;border-radius:50%;border:1px solid #4444aa;display:flex;align-items:center;justify-content:center">
+              <div style="width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:20px solid #6666cc;margin-left:4px"></div>
+            </div>
+            <span style="font-size:11px;letter-spacing:.14em;color:#4444aa;text-transform:lowercase">film 01 · proactive generative ui · ~1 min</span>
+            <span style="font-size:10px;letter-spacing:.1em;color:#333;text-transform:lowercase;position:absolute;bottom:20px;left:24px">add video here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRINCIPLE 02 — full bleed act -->
+    <div style="background:#060808;padding:100px 0;border-bottom:1px solid #1a2a1a">
+      <div class="proj-content">
+        <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:56px" class="reveal">
+          <span style="font-family:'DM Serif Display',serif;font-size:clamp(80px,10vw,140px);line-height:1;color:#0f1f0f;font-weight:400">02</span>
+          <div>
+            <div style="font-size:11px;letter-spacing:.18em;color:#2a6a2a;text-transform:lowercase;margin-bottom:8px">principle two</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,52px);line-height:1.1;font-weight:400;color:#e8e4dc">Agents<br><em style="font-style:italic;color:#4a9a4a">Doing the Work</em></div>
+          </div>
+        </div>
+        <div class="intro-grid" style="margin-bottom:60px">
+          <div class="intro-big reveal" style="font-size:clamp(20px,2vw,28px)">Agents aren't tools you use. <em>They are workers</em> — they act, decide, and execute alongside you.</div>
+          <div class="intro-body reveal rd2">
+            <p>The shift here was conceptual: stop designing agents as features inside a product, and start designing them as colleagues inside a workflow. They filter. They scan. They assign. They have names and faces.</p>
+            <p>The film shows a hiring bottleneck resolving in real-time — agents scanning LinkedIn profiles, filtering candidates, and proposing assignments to a human who approves. No menus. No commands. Just work, happening.</p>
+          </div>
+        </div>
+        <!-- video embed -->
+        <div class="reveal">
+          <iframe src="https://player.vimeo.com/video/1197704790?color=c9f240&title=0&byline=0&portrait=0"
+            style="width:100%;aspect-ratio:16/9;border:none;border-radius:12px;display:block"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRINCIPLE 03 — full bleed act -->
+    <div style="background:#080508;padding:100px 0;border-bottom:1px solid #2a1a2a">
+      <div class="proj-content">
+        <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:56px" class="reveal">
+          <span style="font-family:'DM Serif Display',serif;font-size:clamp(80px,10vw,140px);line-height:1;color:#1f0f1f;font-weight:400">03</span>
+          <div>
+            <div style="font-size:11px;letter-spacing:.18em;color:#6a2a6a;text-transform:lowercase;margin-bottom:8px">principle three</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,52px);line-height:1.1;font-weight:400;color:#e8e4dc">Context<br><em style="font-style:italic;color:#9a4a9a">is King</em></div>
+          </div>
+        </div>
+        <div class="intro-grid" style="margin-bottom:60px">
+          <div class="intro-big reveal" style="font-size:clamp(20px,2vw,28px)">The product knows where you are, what you're doing, and <em>who you're doing it with.</em> That context is everything.</div>
+          <div class="intro-body reveal rd2">
+            <p>Context isn't metadata. It's the lens through which every interaction should be designed. The product should understand your device, your time of day, your current focus, your team's state — and respond accordingly.</p>
+            <p>The film shows context moving across surfaces: a notification arriving on a phone lock screen, a collaborative map knowing which meeting is happening, a workspace that reorganises itself around the moment you're in.</p>
+          </div>
+        </div>
+        <!-- video embed -->
+        <div class="reveal">
+          <iframe src="https://player.vimeo.com/video/1196714982?color=c9f240&title=0&byline=0&portrait=0"
+            style="width:100%;aspect-ratio:16/9;border:none;border-radius:12px;display:block"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-content">
+
+      <!-- PROCESS -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.how we made it</strong></div>
+        <div class="process-steps">
+          <div class="process-step reveal">
+            <div class="step-num">01</div>
+            <div class="step-title">Vision sessions with leadership</div>
+            <div class="step-body">We ran a series of working sessions with monday.com's senior design and product leadership to crystallise what mattered most. Not what the product would do — what it would <em>feel like</em> to use. Three themes kept emerging. Those became the three principles.</div>
+          </div>
+          <div class="process-step reveal rd1">
+            <div class="step-num">02</div>
+            <div class="step-title">Design the flows, not the specs</div>
+            <div class="step-body">Each principle needed a concrete story — a real user moment that showed the idea in action. I designed three complete product flows from scratch: no wireframes, straight to high-fidelity. The point was conviction, not exploration.</div>
+          </div>
+          <div class="process-step reveal rd2">
+            <div class="step-num">03</div>
+            <div class="step-title">Directing animation</div>
+            <div class="step-body">Working with two animators, I directed how each flow should move and breathe. Timing, transitions, the feeling of agents appearing — these weren't afterthoughts. The motion was the message. Each film had to feel inevitable.</div>
+          </div>
+          <div class="process-step reveal rd3">
+            <div class="step-num">04</div>
+            <div class="step-title">Main stage, 4,000 people</div>
+            <div class="step-body">The three films were presented at the company-wide kickoff — monday.com's biggest internal moment of the year. The goal: give every designer a shared vocabulary for the year ahead. A feeling they could return to when making decisions.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMPACT -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.the impact</strong></div>
+        <div class="what-changed">
+          <div class="change-item reveal rd1">
+            <div class="change-from">then</div>
+            <div class="change-before">Designers across monday.com were making decisions in isolation — each team with their own interpretation of what "AI design" meant.</div>
+            <div class="change-after-label">now</div>
+            <div class="change-after">Three shared principles that give the entire design org a common language. When someone says "is this context-aware enough?" everyone knows what that means.</div>
+          </div>
+          <div class="change-item reveal rd2">
+            <div class="change-from">then</div>
+            <div class="change-before">AI features were being designed as add-ons — bolted onto existing product surfaces without a coherent philosophy.</div>
+            <div class="change-after-label">now</div>
+            <div class="change-after">A design direction that treats AI as the foundation, not a feature. Proactive. Agent-first. Context-aware. These aren't aspirations — they're constraints.</div>
+          </div>
+          <div class="change-item reveal rd3">
+            <div class="change-from">format</div>
+            <div class="change-before">Most design vision work lives in decks that get opened once and forgotten.</div>
+            <div class="change-after-label">why films worked</div>
+            <div class="change-after">Films are watched, felt, and remembered. A year later, the three principles still guide design decisions at monday.com — because they were experienced, not read.</div>
+          </div>
+          <div class="change-item reveal rd4">
+            <div class="change-from">scale</div>
+            <div class="change-before">4 designers + 2 animators made the films.</div>
+            <div class="change-after-label">reach</div>
+            <div class="change-after">Seen by 4,000 people on day one. Used as a design compass across the entire product org ever since.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="next-proj" onclick="navigateTo('project',2)">
+      <div><div class="next-proj-label">next project</div><div class="next-proj-title">Project Title 03</div></div>
+      <div class="next-arrow">↗</div>
+    </div>
+  </div>
+
+  <!-- PROJECT 2 — Beyond Templates -->
+  <div class="page" id="page-project-2">
+
+    <section class="proj-hero">
+      <div class="proj-hero-bg">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#08080f 0%,#0d0d1a 50%,#050510 100%)"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 60%,rgba(80,60,200,.1),transparent 55%),radial-gradient(ellipse at 20% 30%,rgba(60,40,160,.08),transparent 50%)"></div>
+        <div class="proj-hero-gradient"></div>
+      </div>
+      <div class="proj-scroll-cue"><div class="proj-scroll-line"></div><span>scroll</span></div>
+      <div class="proj-hero-meta">
+        <div>
+          <div class="proj-hero-tag">Vision · AI · Templates · monday.com · 2025</div>
+          <h1 class="proj-hero-title">Beyond<br><em>Templates</em></h1>
+        </div>
+        <div class="proj-hero-right">
+          <div class="proj-stat"><strong>monday.com</strong>Company</div>
+          <div class="proj-stat"><strong>Now a product group</strong>Status</div>
+          <div class="proj-stat"><strong>Task Force Lead &amp; Lead Designer</strong>Role</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="overview-strip reveal">
+      <div class="ov-item"><div class="ov-label">The problem</div><div class="ov-value">In the AI era, it's faster to build a solution from scratch than to find the right template</div></div>
+      <div class="ov-item"><div class="ov-label">What we built</div><div class="ov-value">An AI-powered center that understands your problem and ships a working solution — not a blank template</div></div>
+      <div class="ov-item"><div class="ov-label">My role</div><div class="ov-value">Task force lead · lead designer · managed the team end-to-end</div></div>
+      <div class="ov-item"><div class="ov-label">Outcome</div><div class="ov-value">Became a funded monday.com product group — shipping today</div></div>
+    </div>
+
+    <div class="proj-content">
+
+      <!-- THE PROBLEM -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.the problem</strong></div>
+        <div class="intro-grid">
+          <div class="intro-big reveal">In the AI era, it's faster to build a solution from scratch than to <em>find the right template.</em></div>
+          <div class="intro-body reveal rd2">
+            <p>monday.com's template center was built for a world that no longer exists. Users had to know what their solution was called before they could find it — and once they did, they still had hours of empty setup ahead of them.</p>
+            <p>When AI can generate a fully configured board in seconds, a static catalog of pre-made starting points doesn't feel like help. It feels like a detour. The model needed to change completely.</p>
+          </div>
+        </div>
+        <div class="insights-grid" style="margin-top:64px">
+          <div class="insight-card reveal rd1">
+            <div class="insight-num" style="font-size:28px;line-height:1.3">Browse<br>&amp; hope</div>
+            <div class="insight-title">Users search by solution name, not by problem</div>
+            <div class="insight-body">To find help, users had to already know what kind of solution they needed — and what it was called. Most couldn't make that translation. They browsed, got lost, and left.</div>
+          </div>
+          <div class="insight-card reveal rd2">
+            <div class="insight-num" style="font-size:28px;line-height:1.3">Day one,<br>still empty</div>
+            <div class="insight-title">Installing a template was just the start of the work</div>
+            <div class="insight-body">Even the best-fit template landed blank. Hours of setup — adding columns, inviting teammates, wiring automations — stood between "install" and "actually useful." Most teams dropped off before getting there.</div>
+          </div>
+          <div class="insight-card reveal rd3">
+            <div class="insight-num" style="font-size:28px;line-height:1.3">AI made<br>it worse</div>
+            <div class="insight-title">A static catalog is a step backward when AI can build anything</div>
+            <div class="insight-body">When the system can assemble a fully configured, personalized solution in seconds, asking users to scroll through a fixed list of pre-mades doesn't feel like a shortcut. It feels like a limitation we chose to keep.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO IMAGE -->
+      <div class="proj-section" style="padding-top:0;border-bottom:none">
+        <div class="img-full reveal">
+          <div class="img-ph">
+            <div class="img-ph-inner" style="background:linear-gradient(135deg,#08080f,#0d0d20,#08080f)"></div>
+            <div class="img-cross"><div class="img-cross-line"></div><span style="font-size:11px;letter-spacing:.14em;color:rgba(120,100,255,.5);text-transform:lowercase">the new template center — add screenshot</span><div class="img-cross-line"></div></div>
+            <div class="img-ph-label">beyond templates · the new center</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PULL QUOTE -->
+    <div class="pullquote reveal">
+      <blockquote>"Users don't want a template. They want their problem, <em>already half-solved.</em>"</blockquote>
+      <cite>— the insight behind the vision</cite>
+    </div>
+
+    <div class="proj-content">
+
+      <!-- WHAT WE BUILT -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.what we built</strong></div>
+        <div class="intro-grid" style="margin-bottom:80px">
+          <div class="intro-big reveal">Four shifts that turn a catalog into <em>a partner.</em></div>
+          <div class="intro-body reveal rd2">
+            <p>We didn't redesign the template center. We replaced the mental model behind it. The new experience starts where the user is — with a problem — and ends where they need to be: inside a working solution, already wired up for their team.</p>
+          </div>
+        </div>
+        <div class="process-steps">
+          <div class="process-step reveal">
+            <div class="step-num">01</div>
+            <div class="step-title">Describe a problem, not a solution</div>
+            <div class="step-body">The user types what they're stuck on. The system handles the translation — no template names, no browsing categories. "We keep missing handoffs between design and dev" becomes a starting point, not a dead end.</div>
+          </div>
+          <div class="process-step reveal rd1">
+            <div class="step-num">02</div>
+            <div class="step-title">Personalized suggestions</div>
+            <div class="step-body">The store reorganizes around the user — their role, team, account history, and existing data. Two people asking the same question see different starting points. The catalog stops being one-size-fits-all.</div>
+          </div>
+          <div class="process-step reveal rd2">
+            <div class="step-num">03</div>
+            <div class="step-title">Live preview with real data</div>
+            <div class="step-body">Before installing anything, the user sees their actual people, projects, and workflows already inside the solution. No "imagine this is your team." No leap of faith. What you preview is what you get.</div>
+          </div>
+          <div class="process-step reveal rd3">
+            <div class="step-num">04</div>
+            <div class="step-title">Smart onboarding in minutes, not weeks</div>
+            <div class="step-body">A few questions on install, then the solution wires itself up — connects to existing boards, invites the right people, opens automations. Ready to use from day one. The blank state is gone.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIDE IMAGE -->
+      <div class="proj-section" style="padding-top:0">
+        <div class="img-full reveal" style="aspect-ratio:21/9">
+          <div class="img-ph">
+            <div class="img-ph-inner" style="background:linear-gradient(120deg,#07070e,#0c0c1c,#07070e)"></div>
+            <div class="img-cross"><div class="img-cross-line"></div><span style="font-size:11px;letter-spacing:.14em;color:rgba(120,100,255,.5);text-transform:lowercase">end-to-end flow: problem → preview → working solution</span><div class="img-cross-line"></div></div>
+            <div class="img-ph-label">full flow · problem to working solution</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY ROLE -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.my role</strong></div>
+        <div class="my-role-grid">
+          <div class="reveal">
+            <div class="my-role-title">Task force lead &amp; lead designer —<br><em>end-to-end, start to shipped.</em></div>
+            <div class="role-tags">
+              <span class="role-tag">vision &amp; strategy</span>
+              <span class="role-tag">lead designer</span>
+              <span class="role-tag">team management</span>
+              <span class="role-tag">cross-team alignment</span>
+              <span class="role-tag">prototyping</span>
+              <span class="role-tag">executive presentation</span>
+            </div>
+          </div>
+          <div class="my-role-body reveal rd2">
+            <p>I led the task force end-to-end — from defining the problem through to executive presentation and handoff. I designed most of the core flows myself as IC, managed one of the two designers directly, and partnered closely with the other.</p>
+            <p>This was a zero-to-one project: no prior brief, no existing solution to improve. We had to convince the company that the current template model was broken, and that a fundamentally different approach was worth building. That required vision work, user research, and a very clear point of view — all of which I owned.</p>
+            <p>The hardest part wasn't the design. It was building the alignment to act on it.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHAT CHANGED -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.what changed</strong></div>
+        <div class="what-changed">
+          <div class="change-item reveal rd1">
+            <div class="change-from">before</div>
+            <div class="change-before">Users browse a catalog of named templates. They either find what they need by guessing the right category, or they leave empty-handed.</div>
+            <div class="change-after-label">after</div>
+            <div class="change-after">Users describe their problem in plain language. The system understands intent — not keyword — and surfaces what fits.</div>
+          </div>
+          <div class="change-item reveal rd2">
+            <div class="change-from">before</div>
+            <div class="change-before">Every user sees the same catalog. No context about who they are, what they've built, or what their team needs.</div>
+            <div class="change-after-label">after</div>
+            <div class="change-after">Suggestions are personalized to the user's role, team, and history. The store reorganizes itself around the person, not the catalog.</div>
+          </div>
+          <div class="change-item reveal rd3">
+            <div class="change-from">before</div>
+            <div class="change-before">Templates install blank. Users spend days filling them with their real data before they can judge if it works for them.</div>
+            <div class="change-after-label">after</div>
+            <div class="change-after">Live preview with real data — before installing. What you see in the preview is already yours. The blank state disappears.</div>
+          </div>
+          <div class="change-item reveal rd4">
+            <div class="change-from">before</div>
+            <div class="change-before">monday.com thought about templates as a catalog to maintain. Teams competed for slots. The model encouraged quantity over fit.</div>
+            <div class="change-after-label">after</div>
+            <div class="change-after">A funded product group, shipping a new model. From catalog-thinking to system-thinking — and a new part of monday.com's product strategy.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-COL SURFACES -->
+      <div class="proj-section" style="padding-top:0">
+        <div class="img-3col reveal">
+          <div class="img-col">
+            <div class="img-ph" style="height:100%">
+              <div class="img-ph-inner" style="background:linear-gradient(180deg,#08080f,#0f0f20)"></div>
+              <span class="img-ph-label">the chat entry</span>
+            </div>
+          </div>
+          <div class="img-col">
+            <div class="img-ph" style="height:100%">
+              <div class="img-ph-inner" style="background:linear-gradient(180deg,#0a080f,#130d1a)"></div>
+              <span class="img-ph-label">the personalized store</span>
+            </div>
+          </div>
+          <div class="img-col">
+            <div class="img-ph" style="height:100%">
+              <div class="img-ph-inner" style="background:linear-gradient(180deg,#080a0f,#0d1018)"></div>
+              <span class="img-ph-label">live preview · your data</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTCOMES -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.outcome</strong></div>
+        <div class="outcomes-grid" style="grid-template-columns:1fr 1fr">
+          <div class="outcome-item reveal rd1">
+            <div class="outcome-num" style="font-size:36px;line-height:1.2">Product<br>Group</div>
+            <div class="outcome-label">The vision became one of monday.com's funded product groups — staffed and shipping against the direction the task force defined</div>
+          </div>
+          <div class="outcome-item reveal rd2">
+            <div class="outcome-num" style="font-size:36px;line-height:1.2">New<br>Model</div>
+            <div class="outcome-label">Changed how monday.com builds templates — from catalog-thinking to system-thinking. The shift is now baked into how the team operates</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="next-proj" onclick="navigateTo('project',3)">
+      <div><div class="next-proj-label">next project</div><div class="next-proj-title">Project Title 04</div></div>
+      <div class="next-arrow">↗</div>
+    </div>
+  </div>
+
+  <div class="page" id="page-project-3">
+    <section class="proj-hero"><div class="proj-hero-bg"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#1f0d05,#3a2010)"></div><div class="proj-hero-gradient"></div></div><div class="proj-scroll-cue"><div class="proj-scroll-line"></div><span>scroll</span></div><div class="proj-hero-meta"><div><div class="proj-hero-tag">Branding · Identity · 2023</div><h1 class="proj-hero-title">Project<br><em>Title</em><br>04</h1></div><div class="proj-hero-right"><div class="proj-stat"><strong>Client TBD</strong>Client</div></div></div></section>
+    <div class="proj-content"><div class="proj-section"><div class="s-label reveal">.context</div><div class="intro-big reveal">Add your project's <em>central question</em> here.</div></div></div>
+    <div class="next-proj" onclick="navigateTo('project',4)"><div><div class="next-proj-label">next project</div><div class="next-proj-title">Project Title 05</div></div><div class="next-arrow">↗</div></div>
+  </div>
+
+  <div class="page" id="page-project-4">
+    <section class="proj-hero"><div class="proj-hero-bg"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#0a0f1a,#1a2a4a)"></div><div class="proj-hero-gradient"></div></div><div class="proj-scroll-cue"><div class="proj-scroll-line"></div><span>scroll</span></div><div class="proj-hero-meta"><div><div class="proj-hero-tag">Design Systems · 2022</div><h1 class="proj-hero-title">Project<br><em>Title</em><br>05</h1></div><div class="proj-hero-right"><div class="proj-stat"><strong>Client TBD</strong>Client</div></div></div></section>
+    <div class="proj-content"><div class="proj-section"><div class="s-label reveal">.context</div><div class="intro-big reveal">Add your project's <em>central question</em> here.</div></div></div>
+    <div class="next-proj" onclick="navigateTo('home')"><div><div class="next-proj-label">back to</div><div class="next-proj-title">all projects</div></div><div class="next-arrow">↗</div></div>
+  </div>
+
+</div><!-- /portfolio -->
+
+<script>
+// ── cursor ──
+const cur=document.getElementById('cur'),ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a)})();
+function curBig(){cur.style.width='18px';cur.style.height='18px';ring.style.width='52px';ring.style.height='52px'}
+function curSmall(){cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px'}
+
+// ══════════════════════════════════
+//  INTRO SCROLL ENGINE
+// ══════════════════════════════════
+const scenes = ['s1','s2','s3','s4','s5'];
+const SCENE_DURATION = 0.18; // fraction of scroll each scene occupies
+const TRANSITION    = 0.06;  // crossfade window
+
+let introComplete = false;
+let portfolioUnlocked = false;
+
+// scroll pill starts hidden, reveals after s1 animation completes
+const pillEl = document.getElementById('scroll-pill');
+pillEl.classList.add('hidden');
+setTimeout(()=>pillEl.classList.remove('hidden'), 2400);
+
+function getSceneProgress(scrollFraction) {
+  // returns {index, localProgress}
+  const total = scenes.length;
+  const band  = 1 / total;
+  const idx   = Math.min(Math.floor(scrollFraction / band), total - 1);
+  const local = (scrollFraction - idx * band) / band;
+  return {idx, local};
+}
+
+function easeInOut(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+
+window.addEventListener('scroll', onIntroScroll, {passive:true});
+
+function onIntroScroll(){
+  if(introComplete) return;
+
+  const intro = document.getElementById('intro');
+  const introH = intro.offsetHeight;
+  const scrollY = window.scrollY;
+  const stickyH = window.innerHeight;
+  const scrollable = introH - stickyH;
+  const frac = Math.min(scrollY / scrollable, 1);
+
+  // per-scene fade logic
+  const band = 1 / scenes.length;
+  scenes.forEach((id, i) => {
+    const el = document.getElementById(id);
+    const start = i * band;
+    const end   = (i + 1) * band;
+    const fadeIn  = start;
+    const fullOn  = start + band * 0.2;
+    const fadeOut = end - band * 0.2;
+    const gone    = end;
+
+    let opacity = 0;
+    if(frac < fadeIn) opacity = 0;
+    else if(frac < fullOn) opacity = easeInOut((frac - fadeIn) / (fullOn - fadeIn));
+    else if(frac < fadeOut) opacity = 1;
+    else if(frac < gone) opacity = 1 - easeInOut((frac - fadeOut) / (gone - fadeOut));
+    else opacity = 0;
+
+    // scene 1: keep fully visible until scroll begins fading it
+    if(id === 's1') opacity = Math.max(opacity, frac < fadeOut ? 1 : opacity);
+
+    el.style.opacity = opacity;
+
+    // s3 line-by-line animation
+    if(id === 's3' && opacity > 0.01){
+      const s3Progress = (frac - start) / band;
+      const lines = ['s3l1','s3l2','s3l3','s3l4'];
+      lines.forEach((lid, li) => {
+        const lel = document.getElementById(lid);
+        const threshold = li * 0.18;
+        if(s3Progress > threshold) {
+          lel.classList.add('in');
+          lel.classList.remove('out');
+        } else {
+          lel.classList.remove('in');
+        }
+        // fade out lines as scene exits
+        if(s3Progress > 0.75){
+          const outProgress = (s3Progress - 0.75) / 0.25;
+          if(li < 2) lel.classList.add('out');
+        }
+      });
+    }
+  });
+
+  // glow tracks scroll
+  const glow = document.getElementById('intro-glow');
+  glow.style.opacity = Math.sin(frac * Math.PI) * 0.8 + 0.2;
+
+  // when frac reaches ~0.97, trigger portfolio reveal
+  if(frac > 0.96 && !portfolioUnlocked){
+    portfolioUnlocked = true;
+    revealPortfolio();
+  }
+
+  // hide/show scroll pill
+  const pill = document.getElementById('scroll-pill');
+  if(frac > 0.9 || introComplete){
+    pill.classList.add('hidden');
+  } else {
+    pill.classList.remove('hidden');
+  }
+}
+
+function revealPortfolio(){
+  const curtain = document.getElementById('intro-curtain');
+  // slide curtain up to cover intro then reveal portfolio
+  curtain.style.transition = 'transform 0.7s cubic-bezier(.76,0,.24,1)';
+  curtain.style.transform = 'translateY(0)';
+
+  setTimeout(()=>{
+    // switch: hide intro, show portfolio
+    document.getElementById('intro').style.display = 'none';
+    document.getElementById('portfolio').classList.add('revealed');
+    document.getElementById('main-nav').classList.add('show');
+    document.getElementById('scroll-pill').classList.add('hidden');
+    introComplete = true;
+    window.removeEventListener('scroll', onIntroScroll);
+    window.scrollTo(0,0);
+
+    // slide curtain away
+    curtain.style.transition = 'transform 0.7s 0.1s cubic-bezier(.76,0,.24,1)';
+    curtain.style.transform = 'translateY(-100%)';
+
+    initPortfolio();
+  }, 680);
+}
+
+// ══════════════════════════════════
+//  PORTFOLIO ENGINE
+// ══════════════════════════════════
+function initPortfolio(){
+  // text cycling
+  const words=['move people.','scale teams.','solve hard things.','feel effortless.'];
+  const track=document.getElementById('cycleTrack');
+  if(track){
+    track.innerHTML=words.map(w=>`<span>${w}</span>`).join('');
+    track.style.transform='translateY(0)';
+    let ci=0;
+    setInterval(()=>{
+      ci=(ci+1)%words.length;
+      track.style.transition='transform .55s cubic-bezier(.76,0,.24,1)';
+      track.style.transform=`translateY(${-ci}em)`;
+      if(ci===words.length-1){setTimeout(()=>{track.style.transition='none';track.style.transform='translateY(0)';ci=0;},600);}
+    },2200);
+  }
+
+  // scroll reveal
+  initReveal();
+
+  // project rows
+  document.querySelectorAll('.project-row').forEach((row,i)=>{
+    row.addEventListener('click',()=>navigateTo('project',parseInt(row.dataset.project)));
+    row.addEventListener('mouseenter',curBig);
+    row.addEventListener('mouseleave',curSmall);
+  });
+
+  // hover on all links
+  document.querySelectorAll('a,button,.nav-logo,.nav-back,.next-proj').forEach(el=>{
+    el.addEventListener('mouseenter',curBig);
+    el.addEventListener('mouseleave',curSmall);
+  });
+
+  // project preview
+  const preview=document.getElementById('project-preview');
+  const slots=document.querySelectorAll('#project-preview .img-slot');
+  const previewLabel=document.getElementById('preview-label');
+  const meta=[{label:'ai · platform design'},{label:'design vision · film'},{label:'vision · ai · templates'},{label:'branding · identity'},{label:'design systems'}];
+  let pX=0,pY=0,tX=0,tY=0,pActive=false,aSlot=-1;
+  document.addEventListener('mousemove',e=>{tX=e.clientX+24;tY=e.clientY-110;if(!pActive){pX=tX;pY=tY;}});
+  (function ap(){if(pActive){pX+=(tX-pX)*.1;pY+=(tY-pY)*.1;preview.style.left=pX+'px';preview.style.top=pY+'px';}requestAnimationFrame(ap);})();
+  function playPop(){try{const c=new(window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.setValueAtTime(420,c.currentTime);o.frequency.exponentialRampToValueAtTime(260,c.currentTime+.08);g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.14);o.start();o.stop(c.currentTime+.15);}catch(e){}}
+  document.querySelectorAll('.project-row').forEach((row,i)=>{
+    row.addEventListener('mouseenter',()=>{
+      if(aSlot!==i){if(aSlot>=0)playPop();slots.forEach(s=>s.classList.remove('active'));slots[i].classList.add('active');previewLabel.textContent=meta[i].label;aSlot=i;}
+      pActive=true;preview.classList.add('visible');
+    });
+    row.addEventListener('mouseleave',()=>{setTimeout(()=>{if(!document.querySelector('.project-row:hover')){preview.classList.remove('visible');pActive=false;aSlot=-1;slots.forEach(s=>s.classList.remove('active'));}},80);});
+  });
+}
+
+// ── reveal on scroll ──
+let revealObs=null;
+function initReveal(){
+  if(revealObs)revealObs.disconnect();
+  document.querySelectorAll('.page.active .reveal').forEach(el=>el.classList.remove('visible'));
+  revealObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});},{threshold:0.08});
+  setTimeout(()=>document.querySelectorAll('.page.active .reveal').forEach(el=>revealObs.observe(el)),50);
+}
+
+// ── page navigation ──
+function navigateTo(type,indexOrAnchor){
+  const overlay=document.getElementById('transition-overlay');
+  overlay.className='enter';
+  setTimeout(()=>{
+    doNav(type,indexOrAnchor);
+    overlay.className='exit';
+    setTimeout(()=>overlay.className='',600);
+  },520);
+}
+function doNav(type,arg){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  window.scrollTo(0,0);
+  const nl=document.getElementById('nav-links');
+  const ns=document.getElementById('nav-status');
+  const nb=document.getElementById('nav-back');
+  if(type==='home'){
+    document.getElementById('page-home').classList.add('active');
+    nl.style.display='flex';ns.style.display='flex';nb.style.display='none';
+    initReveal();
+    if(typeof arg==='string'){setTimeout(()=>{const el=document.querySelector(arg);if(el)el.scrollIntoView({behavior:'smooth'});},100);}
+  } else {
+    document.getElementById('page-project-'+arg).classList.add('active');
+    nl.style.display='none';ns.style.display='none';nb.style.display='flex';
+    initReveal();
+  }
+}
+
+// run initial scroll check
+onIntroScroll();
+</script>
+</body>
+</html>
