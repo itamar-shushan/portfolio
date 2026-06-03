@@ -392,6 +392,29 @@ footer span{font-size:12px;color:var(--muted);letter-spacing:.06em}
 .insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .insight-card{padding:36px;background:var(--surface);border:1px solid var(--border);border-radius:4px;display:flex;flex-direction:column;gap:16px;transition:border-color .3s,transform .4s}
 .insight-card:hover{border-color:var(--accent-soft);transform:translateY(-4px)}
+
+/* ── principle acts (Jazz UI) ── */
+.principle{padding:100px 0;background:var(--p-bg);border-top:1px solid var(--p-border);border-bottom:1px solid var(--p-border);transition:background-color .5s ease,border-color .5s ease}
+.principle-head{display:flex;align-items:baseline;gap:20px;margin-bottom:56px}
+.principle-num{font-family:var(--serif);font-size:clamp(80px,10vw,140px);line-height:1;color:var(--p-num);font-weight:400}
+.principle-tag{font-size:11px;letter-spacing:.18em;color:var(--p-accent);text-transform:lowercase;margin-bottom:8px}
+.principle-title{font-family:var(--serif);font-size:clamp(28px,3.5vw,52px);line-height:1.1;font-weight:400;color:var(--text)}
+.principle-title em{font-style:italic;color:var(--p-em)}
+.principle .intro-grid{margin-bottom:60px}
+.principle .intro-big{font-size:clamp(20px,2vw,28px)}
+.principle-video-ph{width:100%;aspect-ratio:16/9;background:var(--p-video-bg);border-radius:12px;border:1px solid var(--p-video-border);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px}
+.principle-play{width:72px;height:72px;border-radius:50%;border:1px solid var(--p-accent);display:flex;align-items:center;justify-content:center}
+.principle-play::after{content:'';width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:20px solid var(--p-em);margin-left:4px}
+.principle-video-label{font-size:11px;letter-spacing:.14em;color:var(--p-accent);text-transform:lowercase}
+.principle-video-add{font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:lowercase;position:absolute;bottom:20px;left:24px}
+
+.p-blue   {--p-bg:#050510;--p-border:#1a1a3a;--p-num:#1a1a3a;--p-accent:#6666cc;--p-em:#7777dd;--p-video-bg:#0a0a20;--p-video-border:#2a2a4a}
+.p-green  {--p-bg:#060808;--p-border:#1a2a1a;--p-num:#0f1f0f;--p-accent:#4a9a4a;--p-em:#5dbb5d;--p-video-bg:#0a1a0a;--p-video-border:#2a4a2a}
+.p-purple {--p-bg:#080508;--p-border:#2a1a2a;--p-num:#1f0f1f;--p-accent:#9a4a9a;--p-em:#b15ab1;--p-video-bg:#1a0a1a;--p-video-border:#4a2a4a}
+
+:root[data-theme="light"] .p-blue   {--p-bg:#e9e7f3;--p-border:#c8c4e2;--p-num:#cfcae8;--p-accent:#3a3aa0;--p-em:#5252b8;--p-video-bg:#dcd8ec;--p-video-border:#b8b2dc}
+:root[data-theme="light"] .p-green  {--p-bg:#e6ede4;--p-border:#bfd0bc;--p-num:#c8d8c4;--p-accent:#2c6b2c;--p-em:#3f8a3f;--p-video-bg:#d6e0d3;--p-video-border:#b0c4ad}
+:root[data-theme="light"] .p-purple {--p-bg:#eee5ee;--p-border:#d4bdd4;--p-num:#ddc4dd;--p-accent:#6b2c6b;--p-em:#8a3f8a;--p-video-bg:#e3d2e6;--p-video-border:#c5a8ca}
 .insight-num{font-family:var(--serif);font-size:42px;color:var(--accent);line-height:1}
 .insight-title{font-size:14px;font-weight:500}
 .insight-body{font-size:13px;line-height:1.7;color:var(--muted)}
@@ -1032,17 +1055,17 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
     </div>
 
     <!-- PRINCIPLE 01 — full bleed act -->
-    <div style="background:#050510;padding:100px 0;border-top:1px solid #1a1a3a;border-bottom:1px solid #1a1a3a">
+    <div class="principle p-blue">
       <div class="proj-content">
-        <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:56px" class="reveal">
-          <span style="font-family:'DM Serif Display',serif;font-size:clamp(80px,10vw,140px);line-height:1;color:#1a1a3a;font-weight:400">01</span>
+        <div class="principle-head reveal">
+          <span class="principle-num">01</span>
           <div>
-            <div style="font-size:11px;letter-spacing:.18em;color:#4444aa;text-transform:lowercase;margin-bottom:8px">principle one</div>
-            <div style="font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,52px);line-height:1.1;font-weight:400;color:#e8e4dc">Proactive<br><em style="font-style:italic;color:#6666cc">Generative UI</em></div>
+            <div class="principle-tag">principle one</div>
+            <div class="principle-title">Proactive<br><em>Generative UI</em></div>
           </div>
         </div>
-        <div class="intro-grid" style="margin-bottom:60px">
-          <div class="intro-big reveal" style="font-size:clamp(20px,2vw,28px)">The interface doesn't wait for you. <em>It reads the moment</em> and generates exactly what you need — before you ask.</div>
+        <div class="intro-grid">
+          <div class="intro-big reveal">The interface doesn't wait for you. <em>It reads the moment</em> and generates exactly what you need — before you ask.</div>
           <div class="intro-body reveal rd2">
             <p>Instead of a static product that users navigate, we imagined an interface that responds to context. When you arrive, it's already been built for you — the agent knows your role, your active work, your next likely need.</p>
             <p>The film shows a user entering monday.com and being greeted by an agent that has already arranged their workspace. The UI didn't load — it was <em>generated</em>.</p>
@@ -1050,29 +1073,27 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
         </div>
         <!-- video placeholder -->
         <div class="reveal">
-          <div style="width:100%;aspect-ratio:16/9;background:#0a0a20;border-radius:12px;border:1px solid #2a2a4a;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px">
-            <div style="width:72px;height:72px;border-radius:50%;border:1px solid #4444aa;display:flex;align-items:center;justify-content:center">
-              <div style="width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:20px solid #6666cc;margin-left:4px"></div>
-            </div>
-            <span style="font-size:11px;letter-spacing:.14em;color:#4444aa;text-transform:lowercase">film 01 · proactive generative ui · ~1 min</span>
-            <span style="font-size:10px;letter-spacing:.1em;color:#333;text-transform:lowercase;position:absolute;bottom:20px;left:24px">add video here</span>
+          <div class="principle-video-ph">
+            <div class="principle-play"></div>
+            <span class="principle-video-label">film 01 · proactive generative ui · ~1 min</span>
+            <span class="principle-video-add">add video here</span>
           </div>
         </div>
       </div>
     </div>
 
     <!-- PRINCIPLE 02 — full bleed act -->
-    <div style="background:#060808;padding:100px 0;border-bottom:1px solid #1a2a1a">
+    <div class="principle p-green">
       <div class="proj-content">
-        <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:56px" class="reveal">
-          <span style="font-family:'DM Serif Display',serif;font-size:clamp(80px,10vw,140px);line-height:1;color:#0f1f0f;font-weight:400">02</span>
+        <div class="principle-head reveal">
+          <span class="principle-num">02</span>
           <div>
-            <div style="font-size:11px;letter-spacing:.18em;color:#2a6a2a;text-transform:lowercase;margin-bottom:8px">principle two</div>
-            <div style="font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,52px);line-height:1.1;font-weight:400;color:#e8e4dc">Agents<br><em style="font-style:italic;color:#4a9a4a">Doing the Work</em></div>
+            <div class="principle-tag">principle two</div>
+            <div class="principle-title">Agents<br><em>Doing the Work</em></div>
           </div>
         </div>
-        <div class="intro-grid" style="margin-bottom:60px">
-          <div class="intro-big reveal" style="font-size:clamp(20px,2vw,28px)">Agents aren't tools you use. <em>They are workers</em> — they act, decide, and execute alongside you.</div>
+        <div class="intro-grid">
+          <div class="intro-big reveal">Agents aren't tools you use. <em>They are workers</em> — they act, decide, and execute alongside you.</div>
           <div class="intro-body reveal rd2">
             <p>The shift here was conceptual: stop designing agents as features inside a product, and start designing them as colleagues inside a workflow. They filter. They scan. They assign. They have names and faces.</p>
             <p>The film shows a hiring bottleneck resolving in real-time — agents scanning LinkedIn profiles, filtering candidates, and proposing assignments to a human who approves. No menus. No commands. Just work, happening.</p>
@@ -1089,17 +1110,17 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
     </div>
 
     <!-- PRINCIPLE 03 — full bleed act -->
-    <div style="background:#080508;padding:100px 0;border-bottom:1px solid #2a1a2a">
+    <div class="principle p-purple">
       <div class="proj-content">
-        <div style="display:flex;align-items:baseline;gap:20px;margin-bottom:56px" class="reveal">
-          <span style="font-family:'DM Serif Display',serif;font-size:clamp(80px,10vw,140px);line-height:1;color:#1f0f1f;font-weight:400">03</span>
+        <div class="principle-head reveal">
+          <span class="principle-num">03</span>
           <div>
-            <div style="font-size:11px;letter-spacing:.18em;color:#6a2a6a;text-transform:lowercase;margin-bottom:8px">principle three</div>
-            <div style="font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,52px);line-height:1.1;font-weight:400;color:#e8e4dc">Context<br><em style="font-style:italic;color:#9a4a9a">is King</em></div>
+            <div class="principle-tag">principle three</div>
+            <div class="principle-title">Context<br><em>is King</em></div>
           </div>
         </div>
-        <div class="intro-grid" style="margin-bottom:60px">
-          <div class="intro-big reveal" style="font-size:clamp(20px,2vw,28px)">The product knows where you are, what you're doing, and <em>who you're doing it with.</em> That context is everything.</div>
+        <div class="intro-grid">
+          <div class="intro-big reveal">The product knows where you are, what you're doing, and <em>who you're doing it with.</em> That context is everything.</div>
           <div class="intro-body reveal rd2">
             <p>Context isn't metadata. It's the lens through which every interaction should be designed. The product should understand your device, your time of day, your current focus, your team's state — and respond accordingly.</p>
             <p>The film shows context moving across surfaces: a notification arriving on a phone lock screen, a collaborative map knowing which meeting is happening, a workspace that reorganises itself around the moment you're in.</p>
