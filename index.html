@@ -334,7 +334,11 @@ footer span{font-size:12px;color:var(--muted);letter-spacing:.06em}
 /* ── project pages ── */
 .proj-hero{height:100vh;display:grid;grid-template-rows:1fr auto;padding:0 56px 64px;position:relative;overflow:hidden}
 .proj-hero-bg{position:absolute;inset:0;z-index:0}
-.proj-hero-gradient{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,.1) 0%,rgba(10,10,10,.4) 60%,rgba(10,10,10,1) 100%)}
+.proj-hero-gradient{position:absolute;inset:0;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 10%,transparent) 0%,color-mix(in srgb,var(--bg) 40%,transparent) 60%,var(--bg) 100%)}
+.proj-hero-bg-ai-base{position:absolute;inset:0;background:linear-gradient(135deg,#080c14 0%,#0d1a2e 40%,#0a1020 100%)}
+.proj-hero-bg-ai-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,var(--accent-glow),transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(30,80,200,.12),transparent 50%)}
+:root[data-theme="light"] .proj-hero-bg-ai-base{background:linear-gradient(135deg,#f3eee5 0%,#e8dcc5 40%,#efe6d2 100%)}
+:root[data-theme="light"] .proj-hero-bg-ai-glow{background:radial-gradient(ellipse at 20% 50%,var(--accent-glow),transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(193,74,43,.10),transparent 50%)}
 .proj-hero-meta{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;align-self:end}
 .proj-hero-tag{font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:lowercase;margin-bottom:20px;opacity:0;animation:fadeUp .7s .3s forwards}
 .proj-hero-title{font-family:var(--serif);font-size:clamp(44px,6vw,88px);line-height:1;font-weight:400;opacity:0;animation:fadeUp .9s .45s forwards}
@@ -659,8 +663,8 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
   <div class="page" id="page-project-0">
     <section class="proj-hero">
       <div class="proj-hero-bg">
-        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#080c14 0%,#0d1a2e 40%,#0a1020 100%)"></div>
-        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(201,242,64,.06),transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(30,80,200,.12),transparent 50%)"></div>
+        <div class="proj-hero-bg-ai-base"></div>
+        <div class="proj-hero-bg-ai-glow"></div>
         <img src="assets/hero.png" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;height:80%;object-fit:contain;object-position:center;pointer-events:none">
         <div class="proj-hero-gradient"></div>
       </div>
