@@ -435,18 +435,16 @@ footer span{font-size:12px;color:var(--muted);letter-spacing:.06em}
 .problem-title{font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);line-height:1.2;margin-bottom:18px}
 .problem-body{font-size:14px;line-height:1.75;color:var(--muted)}
 .problem-stage-wrap{position:relative;height:100%}
-.problem-stage{position:sticky;top:8vh;height:min(82vh,720px);width:100%;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--border)}
+.problem-stage{position:sticky;top:8vh;height:min(82vh,720px);width:100%;overflow:hidden}
 .problem-img{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .55s ease;padding:32px;text-align:center}
 .problem-img.is-active{opacity:1}
 .problem-img-label{font-size:11px;letter-spacing:.16em;color:var(--muted2);text-transform:lowercase;position:absolute;bottom:20px;left:0;right:0;text-align:center}
-.problem-img-1{background:linear-gradient(135deg,#0d1a2e 0%,#1a2a4a 60%,#0a1530 100%)}
-.problem-img-2{background:linear-gradient(135deg,#1f0d22 0%,#3a1a40 60%,#150818 100%)}
-.problem-img-3{background:linear-gradient(135deg,#0a1f12 0%,#1a4030 60%,#08180e 100%)}
-.problem-img-4{background:linear-gradient(135deg,#2a1a05 0%,#4a3010 60%,#1a1005 100%)}
+.problem-img-1{background:linear-gradient(135deg,#0d1a2e 0%,#1a2a4a 60%,#0a1530 100%);border-radius:10px;border:1px solid var(--border)}
+.problem-img-4{background:linear-gradient(135deg,#2a1a05 0%,#4a3010 60%,#1a1005 100%);border-radius:10px;border:1px solid var(--border)}
 :root[data-theme="light"] .problem-img-1{background:linear-gradient(135deg,#dde6f0 0%,#c5d4e8 60%,#e0e8f2 100%)}
-:root[data-theme="light"] .problem-img-2{background:linear-gradient(135deg,#ecddec 0%,#d9bcd9 60%,#f0e2f0 100%)}
-:root[data-theme="light"] .problem-img-3{background:linear-gradient(135deg,#dceadb 0%,#b9d4b6 60%,#e2ede0 100%)}
 :root[data-theme="light"] .problem-img-4{background:linear-gradient(135deg,#f0e0c8 0%,#e0c8a0 60%,#f4e6d0 100%)}
+.problem-img-real{padding:0;background:transparent}
+.problem-img-real img{width:100%;height:100%;object-fit:contain;display:block}
 @media(max-width:900px){.problems-scroll{grid-template-columns:1fr;gap:32px}.problem-stage{position:relative;top:auto}}
 .process-step:last-child{border-bottom:none}
 .step-num{font-family:var(--serif);font-size:13px;color:var(--muted);padding-top:4px}
@@ -828,8 +826,8 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
           <div class="problem-stage-wrap">
             <div class="problem-stage">
               <div class="problem-img problem-img-1 is-active" data-problem="1"><span class="problem-img-label">visual placeholder · problem 01</span></div>
-              <div class="problem-img problem-img-2" data-problem="2"><span class="problem-img-label">visual placeholder · problem 02</span></div>
-              <div class="problem-img problem-img-3" data-problem="3"><span class="problem-img-label">visual placeholder · problem 03</span></div>
+              <div class="problem-img problem-img-real" data-problem="2"><img src="assets/problem2.png" alt="Problem 2 visual"></div>
+              <div class="problem-img problem-img-real" data-problem="3"><img src="assets/problem3.png" alt="Problem 3 visual"></div>
               <div class="problem-img problem-img-4" data-problem="4"><span class="problem-img-label">visual placeholder · problem 04</span></div>
             </div>
           </div>
