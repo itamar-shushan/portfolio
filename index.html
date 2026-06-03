@@ -425,6 +425,27 @@ footer span{font-size:12px;color:var(--muted);letter-spacing:.06em}
 .insight-body{font-size:13px;line-height:1.7;color:var(--muted)}
 .process-steps{display:flex;flex-direction:column}
 .process-step{display:grid;grid-template-columns:80px 1fr 1fr;gap:40px;padding:40px 0;border-bottom:1px solid var(--border);align-items:start}
+/* problems scroll-visual layout (project 0) */
+.problems-scroll{display:grid;grid-template-columns:minmax(280px,2fr) minmax(0,3fr);gap:80px;align-items:start}
+.problems-list{display:flex;flex-direction:column}
+.problem-item{padding:80px 0;border-top:1px solid var(--border);opacity:.32;transition:opacity .55s ease}
+.problem-item:last-child{border-bottom:1px solid var(--border)}
+.problem-item.is-active{opacity:1}
+.problem-num{font-family:var(--serif);font-size:13px;color:var(--accent);margin-bottom:18px;letter-spacing:.04em}
+.problem-title{font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);line-height:1.2;margin-bottom:18px}
+.problem-body{font-size:14px;line-height:1.75;color:var(--muted)}
+.problem-stage-wrap{position:relative;height:100%}
+.problem-stage{position:sticky;top:8vh;height:min(82vh,720px);width:100%;overflow:hidden}
+.problem-img{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .55s ease;padding:32px;text-align:center}
+.problem-img.is-active{opacity:1}
+.problem-img-label{font-size:11px;letter-spacing:.16em;color:var(--muted2);text-transform:lowercase;position:absolute;bottom:20px;left:0;right:0;text-align:center}
+.problem-img-1{background:linear-gradient(135deg,#0d1a2e 0%,#1a2a4a 60%,#0a1530 100%);border-radius:10px;border:1px solid var(--border)}
+.problem-img-4{background:linear-gradient(135deg,#2a1a05 0%,#4a3010 60%,#1a1005 100%);border-radius:10px;border:1px solid var(--border)}
+:root[data-theme="light"] .problem-img-1{background:linear-gradient(135deg,#dde6f0 0%,#c5d4e8 60%,#e0e8f2 100%)}
+:root[data-theme="light"] .problem-img-4{background:linear-gradient(135deg,#f0e0c8 0%,#e0c8a0 60%,#f4e6d0 100%)}
+.problem-img-real{padding:0;background:transparent}
+.problem-img-real img{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:900px){.problems-scroll{grid-template-columns:1fr;gap:32px}.problem-stage{position:relative;top:auto}}
 .process-step:last-child{border-bottom:none}
 .step-num{font-family:var(--serif);font-size:13px;color:var(--muted);padding-top:4px}
 .step-title{font-family:var(--serif);font-size:clamp(18px,2vw,26px);line-height:1.2}
@@ -777,28 +798,38 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
     <div class="proj-content">
 
       <!-- THE PROBLEMS -->
-      <div class="proj-section">
+      <div class="proj-section" id="problems-section">
         <div class="s-label reveal"><strong>.the problems we solved</strong></div>
-        <div class="process-steps">
-          <div class="process-step reveal">
-            <div class="step-num">01</div>
-            <div class="step-title">Building for a world that doesn't exist yet</div>
-            <div class="step-body">We were designing for a product category with no established patterns. No playbook, no prior art to copy. We had to invent the interaction model for AI agents living inside a work management platform — and make it feel natural to people who'd never used one.</div>
+        <div class="problems-scroll">
+          <div class="problems-list" id="problems-list">
+            <div class="problem-item reveal" data-problem="1">
+              <div class="problem-num">01</div>
+              <div class="problem-title">Building for a world that doesn't exist yet</div>
+              <div class="problem-body">We were designing for a product category with no established patterns. No playbook, no prior art to copy. We had to invent the interaction model for AI agents living inside a work management platform — and make it feel natural to people who'd never used one.</div>
+            </div>
+            <div class="problem-item reveal" data-problem="2">
+              <div class="problem-num">02</div>
+              <div class="problem-title">Information chaos at scale</div>
+              <div class="problem-body">Users were drowning in data. Boards, automations, views, dashboards — everything lived at the same level of the hierarchy. We restructured the product around actual usage patterns, not around teams or product lines. This alone changed how people moved through the system.</div>
+            </div>
+            <div class="problem-item reveal" data-problem="3">
+              <div class="problem-num">03</div>
+              <div class="problem-title">Agents need a home — and multiple doors</div>
+              <div class="problem-body">The redesign introduced a new navigation layer that surfaces agents contextually — right next to the work they're relevant to. Multiple entry points, zero friction. You don't go looking for the agent; it's already where you are.</div>
+            </div>
+            <div class="problem-item reveal" data-problem="4">
+              <div class="problem-num">04</div>
+              <div class="problem-title">AI-assisted prototyping for impossible speed</div>
+              <div class="problem-body">With a project moving this fast, traditional wireframing would have killed momentum. I used AI tools to generate and test interaction concepts within hours of a research session — putting near-real prototypes in front of users before the insight had a chance to go cold.</div>
+            </div>
           </div>
-          <div class="process-step reveal rd1">
-            <div class="step-num">02</div>
-            <div class="step-title">Information chaos at scale</div>
-            <div class="step-body">Users were drowning in data. Boards, automations, views, dashboards — everything lived at the same level of the hierarchy. We restructured the product around actual usage patterns, not around teams or product lines. This alone changed how people moved through the system.</div>
-          </div>
-          <div class="process-step reveal rd2">
-            <div class="step-num">03</div>
-            <div class="step-title">Agents need a home — and multiple doors</div>
-            <div class="step-body">The redesign introduced a new navigation layer that surfaces agents contextually — right next to the work they're relevant to. Multiple entry points, zero friction. You don't go looking for the agent; it's already where you are.</div>
-          </div>
-          <div class="process-step reveal rd3">
-            <div class="step-num">04</div>
-            <div class="step-title">AI-assisted prototyping for impossible speed</div>
-            <div class="step-body">With a project moving this fast, traditional wireframing would have killed momentum. I used AI tools to generate and test interaction concepts within hours of a research session — putting near-real prototypes in front of users before the insight had a chance to go cold.</div>
+          <div class="problem-stage-wrap">
+            <div class="problem-stage">
+              <div class="problem-img problem-img-1 is-active" data-problem="1"><span class="problem-img-label">visual placeholder · problem 01</span></div>
+              <div class="problem-img problem-img-real" data-problem="2"><img src="assets/problem2.png" alt="Problem 2 visual"></div>
+              <div class="problem-img problem-img-real" data-problem="3"><img src="assets/problem3.png" alt="Problem 3 visual"></div>
+              <div class="problem-img problem-img-4" data-problem="4"><span class="problem-img-label">visual placeholder · problem 04</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1651,6 +1682,25 @@ function initReveal(){
   setTimeout(()=>document.querySelectorAll('.page.active .reveal').forEach(el=>revealObs.observe(el)),50);
 }
 
+// ── problems scroll-driven image switcher (project 0) ──
+let problemObs=null;
+function initProblemScroll(){
+  if(problemObs)problemObs.disconnect();
+  const items=document.querySelectorAll('.page.active .problem-item');
+  const imgs=document.querySelectorAll('.page.active .problem-img');
+  if(!items.length||!imgs.length)return;
+  const setActive=(key)=>{
+    items.forEach(it=>it.classList.toggle('is-active',it.dataset.problem===key));
+    imgs.forEach(im=>im.classList.toggle('is-active',im.dataset.problem===key));
+  };
+  problemObs=new IntersectionObserver(entries=>{
+    let best=null,bestRatio=0;
+    entries.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>bestRatio){best=e.target;bestRatio=e.intersectionRatio}});
+    if(best)setActive(best.dataset.problem);
+  },{rootMargin:'-40% 0px -40% 0px',threshold:[0,.25,.5,.75,1]});
+  items.forEach(it=>problemObs.observe(it));
+}
+
 // ── page navigation ──
 function navigateTo(type,indexOrAnchor){
   const overlay=document.getElementById('transition-overlay');
@@ -1677,6 +1727,7 @@ function doNav(type,arg){
     document.getElementById('page-project-'+arg).classList.add('active');
     logo.style.display='none';nl.style.display='none';ns.style.display='none';nb.style.display='flex';
     initReveal();
+    initProblemScroll();
   }
 }
 
