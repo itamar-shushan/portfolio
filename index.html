@@ -943,7 +943,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
           </div>
           <div class="outcome-item reveal rd2">
             <div class="outcome-graph"><div class="outcome-graph-inner">
-              <svg viewBox="0 0 200 120">
+              <svg viewBox="0 0 200 120" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="og-grad-2-dim" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stop-color="var(--muted2)" stop-opacity=".55"/>
@@ -954,30 +954,28 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
                     <stop offset="100%" stop-color="var(--accent)" stop-opacity=".3"/>
                   </linearGradient>
                 </defs>
-                <!-- Y axis grid -->
+                <!-- horizontal gridlines (full width) -->
                 <g class="og-faint" stroke="var(--border)" stroke-width=".5">
-                  <line x1="14" y1="20" x2="200" y2="20"/>
-                  <line x1="14" y1="50" x2="200" y2="50"/>
-                  <line x1="14" y1="80" x2="200" y2="80"/>
+                  <line x1="0" y1="25" x2="200" y2="25"/>
+                  <line x1="0" y1="55" x2="200" y2="55"/>
+                  <line x1="0" y1="85" x2="200" y2="85"/>
                 </g>
-                <!-- Y axis -->
-                <line x1="14" y1="10" x2="14" y2="100" stroke="var(--muted2)" stroke-width=".6" opacity=".5"/>
-                <!-- X axis -->
-                <line x1="14" y1="100" x2="200" y2="100" stroke="var(--muted2)" stroke-width=".6" opacity=".5"/>
-                <!-- 6 monthly bars Jul–Dec, ascending; last emphasized -->
-                <rect class="og-bar og-bar-1" x="22"  y="84" width="22" height="16" rx="2.5" fill="url(#og-grad-2-dim)"/>
-                <rect class="og-bar og-bar-2" x="52"  y="76" width="22" height="24" rx="2.5" fill="url(#og-grad-2-dim)"/>
-                <rect class="og-bar og-bar-3" x="82"  y="64" width="22" height="36" rx="2.5" fill="url(#og-grad-2-dim)"/>
-                <rect class="og-bar og-bar-4" x="112" y="52" width="22" height="48" rx="2.5" fill="url(#og-grad-2-dim)"/>
-                <rect class="og-bar og-bar-5" x="142" y="38" width="22" height="62" rx="2.5" fill="url(#og-grad-2-dim)"/>
-                <rect class="og-bar og-bar-6" x="172" y="14" width="22" height="86" rx="2.5" fill="url(#og-grad-2-on)"/>
+                <!-- X axis (full width) -->
+                <line x1="0" y1="100" x2="200" y2="100" stroke="var(--muted2)" stroke-width=".6" opacity=".5"/>
+                <!-- 6 monthly bars Jul–Dec, Jul–Nov around same height, Dec highest -->
+                <rect class="og-bar og-bar-1" x="4"   y="56" width="26" height="44" rx="2.5" fill="url(#og-grad-2-dim)"/>
+                <rect class="og-bar og-bar-2" x="37"  y="54" width="26" height="46" rx="2.5" fill="url(#og-grad-2-dim)"/>
+                <rect class="og-bar og-bar-3" x="70"  y="52" width="26" height="48" rx="2.5" fill="url(#og-grad-2-dim)"/>
+                <rect class="og-bar og-bar-4" x="103" y="55" width="26" height="45" rx="2.5" fill="url(#og-grad-2-dim)"/>
+                <rect class="og-bar og-bar-5" x="136" y="57" width="26" height="43" rx="2.5" fill="url(#og-grad-2-dim)"/>
+                <rect class="og-bar og-bar-6" x="169" y="15" width="26" height="85" rx="2.5" fill="url(#og-grad-2-on)"/>
                 <!-- month labels -->
-                <text class="og-label" x="33"  y="112" text-anchor="middle">Jul</text>
-                <text class="og-label" x="63"  y="112" text-anchor="middle">Aug</text>
-                <text class="og-label" x="93"  y="112" text-anchor="middle">Sep</text>
-                <text class="og-label" x="123" y="112" text-anchor="middle">Oct</text>
-                <text class="og-label" x="153" y="112" text-anchor="middle">Nov</text>
-                <text class="og-label" x="183" y="112" text-anchor="middle" fill="var(--accent)" style="fill:var(--accent)">Dec</text>
+                <text class="og-label" x="17"  y="112" text-anchor="middle">Jul</text>
+                <text class="og-label" x="50"  y="112" text-anchor="middle">Aug</text>
+                <text class="og-label" x="83"  y="112" text-anchor="middle">Sep</text>
+                <text class="og-label" x="116" y="112" text-anchor="middle">Oct</text>
+                <text class="og-label" x="149" y="112" text-anchor="middle">Nov</text>
+                <text class="og-label" x="182" y="112" text-anchor="middle" fill="var(--accent)" style="fill:var(--accent)">Dec</text>
               </svg>
             </div></div>
             <div class="outcome-num">×2.3</div>
@@ -985,25 +983,23 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
           </div>
           <div class="outcome-item reveal rd3">
             <div class="outcome-graph"><div class="outcome-graph-inner">
-              <svg viewBox="0 0 200 120">
+              <svg viewBox="0 0 200 120" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="og-grad-3" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stop-color="var(--accent)" stop-opacity=".9"/>
                     <stop offset="100%" stop-color="var(--accent)" stop-opacity=".5"/>
                   </linearGradient>
                 </defs>
-                <!-- battery body -->
-                <rect x="8" y="28" width="172" height="64" rx="10" fill="none" stroke="var(--muted2)" stroke-width="1.6" opacity=".55"/>
-                <!-- battery tip -->
-                <rect x="180" y="48" width="10" height="24" rx="2" fill="var(--muted2)" opacity=".55"/>
+                <!-- background rectangle (full width) -->
+                <rect x="0" y="32" width="200" height="56" rx="6" fill="var(--muted2)" opacity=".18"/>
                 <!-- fill (35%) -->
-                <rect class="og-fill-bar" x="13" y="33" width="162" height="54" rx="6" fill="url(#og-grad-3)" style="--fill:.35"/>
+                <rect class="og-fill-bar" x="0" y="32" width="200" height="56" rx="6" fill="url(#og-grad-3)" style="--fill:.35"/>
                 <!-- percentage label -->
-                <text x="96" y="66" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="26" fill="var(--text)" style="font-family:'Cormorant Garamond',serif">35%</text>
+                <text x="100" y="68" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-size="26" fill="var(--text)" style="font-family:'Cormorant Garamond',serif">35%</text>
                 <!-- captions -->
-                <text class="og-label" x="8" y="20" text-anchor="start">356K active</text>
-                <text class="og-label" x="180" y="20" text-anchor="end">977K eligible</text>
-                <text class="og-label" x="96" y="108" text-anchor="middle">opt-in within rollout window</text>
+                <text class="og-label" x="0" y="22" text-anchor="start">356K active</text>
+                <text class="og-label" x="200" y="22" text-anchor="end">977K eligible</text>
+                <text class="og-label" x="100" y="108" text-anchor="middle">opt-in within rollout window</text>
               </svg>
             </div></div>
             <div class="outcome-num">356K</div>
@@ -1011,29 +1007,37 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
           </div>
           <div class="outcome-item reveal rd4">
             <div class="outcome-graph"><div class="outcome-graph-inner">
-              <svg viewBox="0 0 200 120">
+              <svg viewBox="0 0 200 120" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="og-grad-4" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stop-color="var(--accent)" stop-opacity=".55"/>
+                  <linearGradient id="og-grad-4a" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity=".5"/>
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity=".75"/>
+                  </linearGradient>
+                  <linearGradient id="og-grad-4b" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity=".65"/>
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity=".9"/>
+                  </linearGradient>
+                  <linearGradient id="og-grad-4c" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity=".85"/>
                     <stop offset="100%" stop-color="var(--accent)" stop-opacity="1"/>
                   </linearGradient>
                 </defs>
-                <!-- baseline -->
-                <line x1="6" y1="100" x2="194" y2="100" stroke="var(--muted2)" stroke-width=".5" opacity=".4"/>
-                <!-- step 1 — created (widest) -->
-                <path class="og-funnel og-funnel-1" d="M8,18 L70,18 L66,98 L12,98 Z" fill="var(--muted2)" opacity=".35"/>
-                <!-- step 2 — configured -->
-                <path class="og-funnel og-funnel-2" d="M74,30 L132,30 L124,98 L82,98 Z" fill="var(--muted2)" opacity=".55"/>
-                <!-- step 3 — ran successfully (emphasized) -->
-                <path class="og-funnel og-funnel-3" d="M136,44 L194,44 L184,98 L144,98 Z" fill="url(#og-grad-4)"/>
-                <!-- step labels -->
-                <text class="og-label" x="39"  y="112" text-anchor="middle">created</text>
-                <text class="og-label" x="103" y="112" text-anchor="middle">configured</text>
-                <text class="og-label" x="164" y="112" text-anchor="middle" fill="var(--accent)" style="fill:var(--accent)">ran successfully</text>
-                <!-- percentage callouts inside -->
-                <text class="og-label" x="39"  y="62" text-anchor="middle" style="font-size:9px">100%</text>
-                <text class="og-label" x="103" y="68" text-anchor="middle" style="font-size:9px">~78%</text>
-                <text class="og-label" x="164" y="76" text-anchor="middle" fill="var(--text)" style="fill:var(--text);font-size:10px">54%</text>
+                <!-- 3 horizontal stripe backgrounds (full width, light muted) -->
+                <rect x="0" y="8"  width="200" height="22" rx="3" fill="var(--muted2)" opacity=".15"/>
+                <rect x="0" y="44" width="200" height="22" rx="3" fill="var(--muted2)" opacity=".15"/>
+                <rect x="0" y="80" width="200" height="22" rx="3" fill="var(--muted2)" opacity=".15"/>
+                <!-- fills: 100% / 64% / 54% -->
+                <rect class="og-fill-bar" x="0" y="8"  width="200" height="22" rx="3" fill="url(#og-grad-4a)" style="--fill:1;transition-delay:.2s"/>
+                <rect class="og-fill-bar" x="0" y="44" width="200" height="22" rx="3" fill="url(#og-grad-4b)" style="--fill:.64;transition-delay:.4s"/>
+                <rect class="og-fill-bar" x="0" y="80" width="200" height="22" rx="3" fill="url(#og-grad-4c)" style="--fill:.54;transition-delay:.6s"/>
+                <!-- labels on left side, overlaid -->
+                <text class="og-label" x="6" y="23" text-anchor="start" fill="var(--text)" style="fill:var(--text);font-size:9px">created</text>
+                <text class="og-label" x="6" y="59" text-anchor="start" fill="var(--text)" style="fill:var(--text);font-size:9px">configured</text>
+                <text class="og-label" x="6" y="95" text-anchor="start" fill="var(--text)" style="fill:var(--text);font-size:9px">ran successfully</text>
+                <!-- percentage on right of each fill -->
+                <text class="og-label" x="195" y="23" text-anchor="end" fill="var(--text)" style="fill:var(--text);font-size:9px">100%</text>
+                <text class="og-label" x="195" y="59" text-anchor="end" fill="var(--text)" style="fill:var(--text);font-size:9px">64%</text>
+                <text class="og-label" x="195" y="95" text-anchor="end" fill="var(--text)" style="fill:var(--text);font-size:9px">54%</text>
               </svg>
             </div></div>
             <div class="outcome-num">54%</div>
