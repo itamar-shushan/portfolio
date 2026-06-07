@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Itamar Ben Shushan — Product Design</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
@@ -369,6 +370,15 @@ footer span{font-size:12px;color:var(--muted);letter-spacing:.06em}
 .change-before{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
 .change-after-label{font-size:12px;letter-spacing:.1em;color:var(--accent);text-transform:lowercase;margin-bottom:12px}
 .change-after{font-size:14px;color:var(--text);line-height:1.6}
+/* shipped video section */
+.shipped-list{display:flex;flex-direction:column}
+.shipped-item{padding:80px 0;border-bottom:1px solid var(--border)}
+.shipped-item:first-child{border-top:1px solid var(--border)}
+.shipped-item-num{font-size:11px;letter-spacing:.18em;color:var(--accent);text-transform:lowercase;margin-bottom:20px}
+.shipped-item-title{font-family:var(--serif);font-size:clamp(24px,2.8vw,40px);line-height:1.1;font-weight:400;margin-bottom:40px}
+.shipped-video-wrap{width:100%;position:relative;border-radius:10px;overflow:hidden;margin-bottom:36px;background:var(--surface)}
+.shipped-video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%}
+.shipped-body{font-size:15px;line-height:1.8;color:var(--muted);max-width:680px}
 .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
 .intro-big{font-family:var(--serif);font-size:clamp(26px,2.6vw,38px);line-height:1.35}
 .intro-big em{font-style:italic;color:var(--muted)}
@@ -824,34 +834,29 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
         </div>
       </div>
 
-      <!-- WHAT CHANGED -->
+      <!-- WHAT SHIPPED -->
       <div class="proj-section">
-        <div class="s-label reveal"><strong>.what changed</strong></div>
-        <div class="what-changed">
-          <div class="change-item reveal rd1">
-            <div class="change-from">before</div>
-            <div class="change-before">Navigation organised by product area and team. Agents buried deep, hard to find, easy to ignore.</div>
-            <div class="change-after-label">after</div>
-            <div class="change-after">Navigation reorganised around how people actually work. Agents surfaced contextually — accessible from multiple points alongside your existing workflow.</div>
+        <div class="s-label reveal"><strong>.what shipped</strong></div>
+        <div class="shipped-list">
+
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">01 / agents, everywhere you work</div>
+            <h3 class="shipped-item-title">Your agents are now<br><em>right where you need them.</em></h3>
+            <div class="shipped-video-wrap" style="padding-top:61.2%">
+              <iframe src="https://player.vimeo.com/video/1199160933?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;loop=1&amp;muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="agent-on-context"></iframe>
+            </div>
+            <p class="shipped-body">Agents are now available in context — on every asset in monday, right where you're working. If an agent has permission on an asset, it surfaces through a floating bubble. Sidekick is there too. Work happens in chat, directly on the asset, without leaving what you're doing.</p>
           </div>
-          <div class="change-item reveal rd2">
-            <div class="change-from">before</div>
-            <div class="change-before">Users knew agents existed but rarely engaged. Adoption was low and the path to using them was unclear.</div>
-            <div class="change-after-label">after</div>
-            <div class="change-after">Agents feel like a natural part of the product — not a separate feature to hunt down. The platform now actively encourages you toward them.</div>
+
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">02 / full visibility into agent work</div>
+            <h3 class="shipped-item-title">You can see exactly<br><em>what your agents are doing.</em></h3>
+            <div class="shipped-video-wrap" style="padding-top:60.14%">
+              <iframe src="https://player.vimeo.com/video/1199160935?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;loop=1&amp;muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="agent-x-ray"></iframe>
+            </div>
+            <p class="shipped-body">Land on any asset and see exactly what your agents have been doing — changes, edits, activity. Tag an agent or activate it, and it hints you about its work in real time. You can watch it think. The agent is no longer a black box.</p>
           </div>
-          <div class="change-item reveal rd3">
-            <div class="change-from">before</div>
-            <div class="change-before">Information hierarchy reflected internal team structure, not user mental models.</div>
-            <div class="change-after-label">after</div>
-            <div class="change-after">Structure built around usage patterns and real workflows. The product finally speaks the user's language.</div>
-          </div>
-          <div class="change-item reveal rd4">
-            <div class="change-from">before</div>
-            <div class="change-before">Design iteration was slow — research insights lost momentum before they could be tested.</div>
-            <div class="change-after-label">after</div>
-            <div class="change-after">AI-assisted prototyping compressed the research-to-test loop from days to hours. Faster learning, better decisions.</div>
-          </div>
+
         </div>
       </div>
 
@@ -1774,5 +1779,6 @@ function doNav(type,arg){
 // run initial scroll check
 onIntroScroll();
 </script>
+<script src="https://player.vimeo.com/api/player.js"></script>
 </body>
 </html>
