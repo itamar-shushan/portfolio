@@ -65,8 +65,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:
 ══════════════════════════════════ */
 #intro{
   position:relative;
-  /* tall enough to scroll through all scenes */
-  height:600vh;
+  height:300vh;
   background:var(--bg);
 }
 
@@ -131,18 +130,17 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:
   color:var(--muted2);text-transform:lowercase;
 }
 
-/* ── scene 2: photo + name ── */
-#s2{flex-direction:row;gap:80px;justify-content:center;align-items:center}
+/* ── scene 2: photo + personal card ── */
+#s2{flex-direction:row;gap:clamp(48px,6vw,100px);justify-content:center;align-items:center;padding:0 clamp(32px,6vw,120px)}
 #s2 .photo-wrap{
-  width:clamp(200px,22vw,310px);
+  width:clamp(180px,18vw,280px);
   aspect-ratio:3/4;
-  border-radius:24px;
+  border-radius:20px;
   overflow:hidden;
   flex-shrink:0;
   border:1px solid rgba(255,255,255,.08);
   position:relative;
-  /* tilt + shadow for a "living" feel */
-  transform:rotate(-4deg);
+  transform:rotate(-3deg);
   box-shadow:
     0 24px 60px rgba(0,0,0,.6),
     0 0 0 1px rgba(255,255,255,.05),
@@ -150,33 +148,24 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:
   animation:photoFloat 5s ease-in-out infinite;
 }
 @keyframes photoFloat{
-  0%,100%{transform:rotate(-4deg) translateY(0px)}
-  50%{transform:rotate(-3deg) translateY(-10px)}
+  0%,100%{transform:rotate(-3deg) translateY(0px)}
+  50%{transform:rotate(-2deg) translateY(-8px)}
 }
-#s2 .photo-ph{
-  width:100%;height:100%;
-  background:linear-gradient(160deg,#1a1a2e,#2a2a3e,#1a1a2e);
-  display:flex;align-items:center;justify-content:center;
-  position:relative;
-}
-#s2 .photo-ph::before{
-  content:'';
-  position:absolute;inset:0;
-  background:linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.5) 100%);
-}
-#s2 .photo-ph::after{
-  content:'your photo';
-  position:absolute;bottom:20px;left:0;right:0;text-align:center;
-  font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.2);text-transform:lowercase;
-  z-index:1;
-}
-#s2 .photo-ph svg{opacity:.12;position:relative;z-index:0}
-#s2 .s2-text{display:flex;flex-direction:column;gap:24px;max-width:480px}
-#s2 .s2-name{font-family:var(--serif);font-size:clamp(36px,4.5vw,64px);line-height:1;font-weight:400}
+#s2 .photo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+#s2 .s2-text{display:flex;flex-direction:column;gap:20px;max-width:500px}
+#s2 .s2-name{font-family:var(--serif);font-size:clamp(32px,4vw,58px);line-height:1;font-weight:400}
 #s2 .s2-name em{font-style:italic;color:var(--muted2)}
-#s2 .s2-role{font-size:clamp(13px,1.2vw,15px);letter-spacing:.1em;color:var(--muted2);text-transform:lowercase}
+#s2 .s2-role{font-size:clamp(12px,1.1vw,14px);letter-spacing:.1em;color:var(--muted2);text-transform:lowercase}
 #s2 .s2-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--border);border-radius:100px;font-size:11px;letter-spacing:.1em;color:var(--muted2);text-transform:lowercase;width:fit-content}
 #s2 .s2-badge-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pillPulse 2s infinite}
+#s2 .s2-divider{width:32px;height:1px;background:var(--border)}
+#s2 .s2-stats{display:flex;gap:32px;align-items:center}
+#s2 .s2-stat{display:flex;flex-direction:column;gap:4px}
+#s2 .s2-stat-num{font-family:var(--serif);font-size:clamp(28px,3vw,42px);color:var(--accent);line-height:1}
+#s2 .s2-stat-label{font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:lowercase}
+#s2 .s2-stat-sep{width:1px;height:40px;background:var(--border)}
+#s2 .s2-bio{font-size:clamp(13px,1.15vw,15px);line-height:1.75;color:var(--muted);max-width:420px}
+#s2 .s2-fun{font-size:12px;letter-spacing:.08em;color:var(--muted);border-top:1px solid var(--border);padding-top:16px;font-style:italic}
 
 /* ── scene 3: about lines ── */
 #s3{text-align:center;gap:0}
@@ -537,53 +526,34 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
       <div class="s1-sub">product design · tel aviv · 9+ years</div>
     </div>
 
-    <!-- scene 2: photo + name -->
+    <!-- scene 2: photo + personal card -->
     <div class="scene" id="s2">
       <div class="photo-wrap">
-        <div class="photo-ph">
-          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-            <circle cx="32" cy="24" r="12" stroke="white" stroke-width="1.5"/>
-            <path d="M8 56c0-13.255 10.745-24 24-24s24 10.745 24 24" stroke="white" stroke-width="1.5"/>
-          </svg>
-        </div>
+        <img src="assets/itamar.png" alt="Itamar Ben Shushan">
       </div>
       <div class="s2-text">
-        <div class="s2-name">Itamar<br>Ben <em>Shushan</em></div>
-        <div class="s2-role">product design group manager · monday.com</div>
-        <div class="s2-badge">
-          <div class="s2-badge-dot"></div>
-          open to new roles
+        <div class="s2-stats">
+          <div class="s2-stat">
+            <div class="s2-stat-num">9+</div>
+            <div class="s2-stat-label">years designing</div>
+          </div>
+          <div class="s2-stat-sep"></div>
+          <div class="s2-stat">
+            <div class="s2-stat-num">5</div>
+            <div class="s2-stat-label">designers led</div>
+          </div>
+          <div class="s2-stat-sep"></div>
+          <div class="s2-stat">
+            <div class="s2-stat-num">TLV</div>
+            <div class="s2-stat-label">based in tel aviv</div>
+          </div>
         </div>
+        <div class="s2-bio">I turn complex systems into things people actually want to use. Spent the last few years at monday.com redesigning how millions of people work — leading teams, shaping platform strategy, and getting very opinionated about navigation hierarchies.</div>
+        <div class="s2-fun">still argues about affordances at dinner.</div>
       </div>
     </div>
 
-    <!-- scene 3: about sentences -->
-    <div class="scene" id="s3">
-      <div class="s3-line" id="s3l1"><span class="s3-line-inner">I lead design teams,</span></div>
-      <div class="s3-line" id="s3l2"><span class="s3-line-inner">shape <em>platform strategy,</em></span></div>
-      <div class="s3-line" id="s3l3"><span class="s3-line-inner">and turn <span class="s3-accent">complex systems</span></span></div>
-      <div class="s3-line" id="s3l4"><span class="s3-line-inner">into interfaces that <em>feel effortless.</em></span></div>
-    </div>
-
-    <!-- scene 4: stats -->
-    <div class="scene" id="s4">
-      <div class="s4-stat">
-        <div class="s4-num">9+</div>
-        <div class="s4-label">years designing</div>
-      </div>
-      <div class="s4-divider"></div>
-      <div class="s4-stat">
-        <div class="s4-num">5</div>
-        <div class="s4-label">designers led</div>
-      </div>
-      <div class="s4-divider"></div>
-      <div class="s4-stat">
-        <div class="s4-num">∞</div>
-        <div class="s4-label">problems solved</div>
-      </div>
-    </div>
-
-    <!-- scene 5: enter -->
+    <!-- scene 3 (was s5): enter -->
     <div class="scene" id="s5">
       <div class="s5-text">here's <em>my work.</em></div>
     </div>
@@ -1565,7 +1535,7 @@ function curSmall(){cur.style.width='10px';cur.style.height='10px';ring.style.wi
 // ══════════════════════════════════
 //  INTRO SCROLL ENGINE
 // ══════════════════════════════════
-const scenes = ['s1','s2','s3','s4','s5'];
+const scenes = ['s1','s2','s5'];
 const SCENE_DURATION = 0.18; // fraction of scroll each scene occupies
 const TRANSITION    = 0.06;  // crossfade window
 
@@ -1623,26 +1593,6 @@ function onIntroScroll(){
 
     el.style.opacity = opacity;
 
-    // s3 line-by-line animation
-    if(id === 's3' && opacity > 0.01){
-      const s3Progress = (frac - start) / band;
-      const lines = ['s3l1','s3l2','s3l3','s3l4'];
-      lines.forEach((lid, li) => {
-        const lel = document.getElementById(lid);
-        const threshold = li * 0.18;
-        if(s3Progress > threshold) {
-          lel.classList.add('in');
-          lel.classList.remove('out');
-        } else {
-          lel.classList.remove('in');
-        }
-        // fade out lines as scene exits
-        if(s3Progress > 0.75){
-          const outProgress = (s3Progress - 0.75) / 0.25;
-          if(li < 2) lel.classList.add('out');
-        }
-      });
-    }
   });
 
   // glow tracks scroll
