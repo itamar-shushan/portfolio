@@ -497,6 +497,21 @@ footer span{font-size:12px;color:var(--muted);letter-spacing:.06em}
 .reveal.visible{opacity:1;transform:none}
 .rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
 
+/* ── flow mosaic ── */
+.flow-mosaic-section{padding:0;border-bottom:1px solid var(--border)}
+.flow-mosaic-track{height:300vh;position:relative}
+.flow-mosaic-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.flow-mosaic-stack{position:relative;width:100%;max-width:1100px;height:80vh;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.flow-layer{position:absolute;opacity:0;transform:translateY(-90px) scale(0.96);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1);will-change:transform,opacity;border-radius:12px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.5)}
+.flow-layer.dropped{opacity:1;transform:translateY(0) scale(1)}
+.flow-layer img{width:100%;height:auto;display:block}
+.flow-layer[data-idx="0"]{width:78%;top:3%;left:3%;z-index:1}
+.flow-layer[data-idx="1"]{width:80%;top:18%;left:6%;z-index:2}
+.flow-layer[data-idx="2"]{width:79%;top:35%;left:4%;z-index:3}
+.flow-layer[data-idx="3"]{width:21%;top:0%;right:2%;z-index:6}
+.flow-layer[data-idx="4"]{width:19%;top:30%;right:3%;z-index:5}
+.flow-layer[data-idx="5"]{width:17%;top:58%;right:2%;z-index:4}
+
 /* noise */
 body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z-index:9990;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
 </style>
@@ -875,6 +890,22 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
           <img src="assets/Group 2147203739.png" alt="Agent surface 1" style="width:100%;height:auto;display:block;border-radius:4px">
           <img src="assets/Group 2147203741.png" alt="Agent surface 2" style="width:100%;height:auto;display:block;border-radius:4px">
           <img src="assets/Group 2147203742.png" alt="Agent surface 3" style="width:100%;height:auto;display:block;border-radius:4px">
+        </div>
+      </div>
+
+      <!-- FLOW MOSAIC -->
+      <div class="proj-section flow-mosaic-section">
+        <div class="flow-mosaic-track">
+          <div class="flow-mosaic-sticky">
+            <div class="flow-mosaic-stack">
+              <div class="flow-layer" data-idx="0"><img src="assets/images flow/Frame 2147238781.png" alt="Product flow 1"></div>
+              <div class="flow-layer" data-idx="1"><img src="assets/images flow/Frame 2147240758.png" alt="Product flow 2"></div>
+              <div class="flow-layer" data-idx="2"><img src="assets/images flow/Frame 2147240759.png" alt="Product flow 3"></div>
+              <div class="flow-layer" data-idx="3"><img src="assets/images flow/Group 2147203742.png" alt="Agent element 1"></div>
+              <div class="flow-layer" data-idx="4"><img src="assets/images flow/Group 2147203743.png" alt="Agent element 2"></div>
+              <div class="flow-layer" data-idx="5"><img src="assets/images flow/Group 2147203744.png" alt="Agent element 3"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1754,6 +1785,26 @@ function initProblemScroll(){
   items.forEach(it=>problemObs.observe(it));
 }
 
+// ── flow mosaic scroll animation ──
+let flowMosaicHandler=null;
+function initFlowMosaic(){
+  if(flowMosaicHandler)window.removeEventListener('scroll',flowMosaicHandler);
+  const track=document.querySelector('.page.active .flow-mosaic-track');
+  if(!track)return;
+  const layers=track.querySelectorAll('.flow-layer');
+  if(!layers.length)return;
+  flowMosaicHandler=function(){
+    const rect=track.getBoundingClientRect();
+    const progress=Math.max(0,Math.min(1,-rect.top/(track.offsetHeight-window.innerHeight)));
+    layers.forEach((layer,i)=>{
+      const threshold=i/(layers.length);
+      layer.classList.toggle('dropped',progress>=threshold);
+    });
+  };
+  window.addEventListener('scroll',flowMosaicHandler,{passive:true});
+  flowMosaicHandler();
+}
+
 // ── page navigation ──
 function navigateTo(type,indexOrAnchor){
   const overlay=document.getElementById('transition-overlay');
@@ -1782,6 +1833,7 @@ function doNav(type,arg){
     initReveal();
     initProblemScroll();
     initOutcomeParallax();
+    initFlowMosaic();
   }
 }
 
