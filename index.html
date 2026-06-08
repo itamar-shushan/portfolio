@@ -270,9 +270,9 @@ nav.show{opacity:1}
 .hero-hline:nth-child(2){animation-delay:.65s}
 .hero-hline:nth-child(3){animation-delay:.8s}
 .hero-hline em{font-style:italic;color:var(--muted)}
-.cycle-wrap{display:inline-block;overflow:hidden;vertical-align:bottom;height:1em;line-height:1}
-.cycle-track{display:flex;flex-direction:column}
-.cycle-track span{display:block;height:1em;line-height:1;color:var(--accent);white-space:nowrap}
+.cycle-wrap{display:inline-block;overflow:hidden;vertical-align:bottom;height:1.15em;line-height:1}
+.cycle-track{display:flex;flex-direction:column;will-change:transform}
+.cycle-track span{display:block;height:1.15em;line-height:1;color:var(--accent);white-space:nowrap}
 .hero-scroll-ind{position:absolute;bottom:48px;right:56px;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s 1.4s forwards}
 .hero-scroll-ind span{font-size:10px;letter-spacing:.14em;color:var(--muted);writing-mode:vertical-rl;text-transform:lowercase}
 .scroll-anim-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollAnim 2.2s 1.5s infinite}
@@ -1658,17 +1658,24 @@ function revealPortfolio(){
 // ══════════════════════════════════
 function initPortfolio(){
   // text cycling
-  const words=['move people.','scale teams.','solve hard things.','feel effortless.'];
+  const words=[
+    'move people.','scale teams.','solve hard things.','feel effortless.',
+    'ship with intention.','make it simple.','matter to millions.','build with care.',
+    'earn real trust.','change behavior.','start with people.','make work beautiful.'
+  ];
+  const STEP=1.15;
   const track=document.getElementById('cycleTrack');
   if(track){
-    track.innerHTML=words.map(w=>`<span>${w}</span>`).join('');
+    track.innerHTML=[...words,words[0]].map(w=>`<span>${w}</span>`).join('');
     track.style.transform='translateY(0)';
     let ci=0;
     setInterval(()=>{
-      ci=(ci+1)%words.length;
+      ci++;
       track.style.transition='transform .55s cubic-bezier(.76,0,.24,1)';
-      track.style.transform=`translateY(${-ci}em)`;
-      if(ci===words.length-1){setTimeout(()=>{track.style.transition='none';track.style.transform='translateY(0)';ci=0;},600);}
+      track.style.transform=`translateY(${-ci*STEP}em)`;
+      if(ci===words.length){
+        setTimeout(()=>{track.style.transition='none';track.style.transform='translateY(0)';ci=0;},650);
+      }
     },2200);
   }
 
