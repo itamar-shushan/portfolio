@@ -424,6 +424,21 @@ footer span{font-size:12px;color:var(--muted);letter-spacing:.06em}
 .insight-body{font-size:13px;line-height:1.7;color:var(--muted)}
 .process-steps{display:flex;flex-direction:column}
 .process-step{display:grid;grid-template-columns:80px 1fr 1fr;gap:40px;padding:40px 0;border-bottom:1px solid var(--border);align-items:start}
+/* pain points — left aligned stack */
+.pain-list{display:flex;flex-direction:column;gap:96px}
+.pain-item{display:flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:980px}
+.pain-num{font-family:var(--serif);font-size:64px;line-height:1;color:var(--accent);margin-bottom:24px}
+.pain-title{font-family:var(--serif);font-size:clamp(24px,2.4vw,34px);line-height:1.2;font-weight:400;margin-bottom:16px;max-width:760px}
+.pain-body{font-size:15px;line-height:1.75;color:var(--muted);max-width:680px;margin-bottom:32px}
+.pain-media{width:100%}
+.pain-media-frame{width:100%;position:relative;border-radius:6px;overflow:hidden;background:var(--surface);aspect-ratio:auto}
+.pain-media-frame img{width:100%;height:auto;display:block}
+.pain-media-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+/* inspiration — equal-size image grid */
+.inspo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inspo-tile{aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--surface);display:flex;align-items:center;justify-content:center}
+.inspo-tile img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.inspo-grid{grid-template-columns:1fr}}
 /* problems scroll-visual layout (project 0) */
 .problems-scroll{display:grid;grid-template-columns:minmax(280px,2fr) minmax(0,3fr);gap:80px;align-items:start}
 .problems-list{display:flex;flex-direction:column}
@@ -1331,33 +1346,109 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
             <p>When AI can generate a fully configured board in seconds, a static catalog of pre-made starting points doesn't feel like help. It feels like a detour. The model needed to change completely.</p>
           </div>
         </div>
-        <div class="insights-grid" style="margin-top:64px">
-          <div class="insight-card reveal rd1">
-            <div class="insight-num" style="font-size:28px;line-height:1.3">Browse<br>&amp; hope</div>
-            <div class="insight-title">Users search by solution name, not by problem</div>
-            <div class="insight-body">To find help, users had to already know what kind of solution they needed — and what it was called. Most couldn't make that translation. They browsed, got lost, and left.</div>
+      </div>
+
+      <!-- MY ROLE -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.my role</strong></div>
+        <div class="my-role-grid">
+          <div class="reveal">
+            <div class="my-role-title">Task force lead &amp; lead designer —<br><em>vision to executive buy-in.</em></div>
+            <div class="role-tags">
+              <span class="role-tag">vision &amp; strategy</span>
+              <span class="role-tag">lead designer</span>
+              <span class="role-tag">team management</span>
+              <span class="role-tag">executive presentation</span>
+            </div>
           </div>
-          <div class="insight-card reveal rd2">
-            <div class="insight-num" style="font-size:28px;line-height:1.3">Day one,<br>still empty</div>
-            <div class="insight-title">Installing a template was just the start of the work</div>
-            <div class="insight-body">Even the best-fit template landed blank. Hours of setup — adding columns, inviting teammates, wiring automations — stood between "install" and "actually useful." Most teams dropped off before getting there.</div>
-          </div>
-          <div class="insight-card reveal rd3">
-            <div class="insight-num" style="font-size:28px;line-height:1.3">AI made<br>it worse</div>
-            <div class="insight-title">A static catalog is a step backward when AI can build anything</div>
-            <div class="insight-body">When the system can assemble a fully configured, personalized solution in seconds, asking users to scroll through a fixed list of pre-mades doesn't feel like a shortcut. It feels like a limitation we chose to keep.</div>
+          <div class="my-role-body reveal rd2">
+            <p>Zero-to-one. No brief, no existing solution to improve. I led the task force end-to-end — owned the vision, designed the core flows as IC, and managed two designers alongside me.</p>
+            <p>The hard part wasn't the design. It was convincing the company the current model was broken — and getting them to fund a new one.</p>
           </div>
         </div>
       </div>
 
-      <!-- HERO IMAGE -->
-      <div class="proj-section" style="padding-top:0;border-bottom:none">
-        <div class="img-full reveal">
+      <!-- RESEARCH -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.research</strong></div>
+        <div class="intro-grid" style="margin-bottom:56px">
+          <div class="intro-big reveal">We watched <em>40+ users</em> try to find help — and almost none of them got there.</div>
+          <div class="intro-body reveal rd2">
+            <p>Before we touched a pixel, we ran weeks of sessions with real customers across roles, team sizes, and industries. We didn't ask what they wanted. We asked them to solve a real problem on their account — and stayed quiet while they tried.</p>
+            <p>The findings were brutal and consistent: users couldn't translate their problem into a template name, the catalog felt random, and the moment they installed something the work didn't end — it began. Three distinct pain points showed up in nearly every session, in the same order.</p>
+          </div>
+        </div>
+        <div class="img-full reveal" style="aspect-ratio:21/9">
           <div class="img-ph">
             <div class="img-ph-inner" style="background:linear-gradient(135deg,#08080f,#0d0d20,#08080f)"></div>
-            <div class="img-cross"><div class="img-cross-line"></div><span style="font-size:11px;letter-spacing:.14em;color:rgba(120,100,255,.5);text-transform:lowercase">the new template center — add screenshot</span><div class="img-cross-line"></div></div>
-            <div class="img-ph-label">beyond templates · the new center</div>
+            <div class="img-cross"><div class="img-cross-line"></div><span style="font-size:11px;letter-spacing:.14em;color:rgba(120,100,255,.5);text-transform:lowercase">research synthesis — add image</span><div class="img-cross-line"></div></div>
+            <div class="img-ph-label">user research · synthesis board</div>
           </div>
+        </div>
+      </div>
+
+      <!-- PAIN POINTS -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.pain points</strong></div>
+        <div class="intro-grid" style="margin-bottom:64px">
+          <div class="intro-big reveal">Three moments where the flow <em>fought the user.</em></div>
+          <div class="intro-body reveal rd2">
+            <p>Each one made the whole system feel slower than starting from scratch. Together, they explained why so many users opened the template center, browsed, and left without installing anything.</p>
+          </div>
+        </div>
+
+        <div class="pain-list">
+          <!-- PAIN 01 — image only -->
+          <div class="pain-item reveal">
+            <div class="pain-num">01</div>
+            <div class="pain-title">Pick the solution before you know the problem</div>
+            <div class="pain-body">The very first screen asked users to commit to what they were building, before they'd even framed what was wrong. Solution-first thinking, baked into the entry point — so users either guessed, or backed out.</div>
+            <div class="pain-media">
+              <div class="pain-media-frame"><img src="assets/templates/pain0.png" alt="Pain 01 — picking a solution before the problem is framed"></div>
+            </div>
+          </div>
+
+          <!-- PAIN 02 — video only -->
+          <div class="pain-item reveal">
+            <div class="pain-num">02</div>
+            <div class="pain-title">Long, blind exploration</div>
+            <div class="pain-body">Once past the first choice, users fell into endless browsing. Categories nested inside categories. No way to see what any template would actually look like with their data. Most quit before finding a fit.</div>
+            <div class="pain-media">
+              <div class="pain-media-frame" style="padding-top:63.23%">
+                <iframe src="https://player.vimeo.com/video/1199545919?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Pain 02 — exploration"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- PAIN 03 — video only -->
+          <div class="pain-item reveal">
+            <div class="pain-num">03</div>
+            <div class="pain-title">Install — then start the real work</div>
+            <div class="pain-body">After installing, users still had to adjust everything to their reality. Columns, people, data, automations. The "template" was a blank shell; the actual setup hadn't started yet. Day one looked like day zero.</div>
+            <div class="pain-media">
+              <div class="pain-media-frame" style="padding-top:63.23%">
+                <iframe src="https://player.vimeo.com/video/1199545960?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Pain 03 — adjusting after install"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSPIRATION -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.looking outward</strong></div>
+        <div class="intro-grid" style="margin-bottom:56px">
+          <div class="intro-big reveal">Where AI-era <em>template centers</em> were already heading.</div>
+          <div class="intro-body reveal rd2">
+            <p>While we redesigned ours, we watched what was happening across the industry. AI-native tools weren't shipping catalogs — they were shipping generators. The center of gravity had moved from "browse what exists" to "describe what you need."</p>
+          </div>
+        </div>
+        <div class="shipped-video-wrap reveal" style="padding-top:54.55%;border-radius:4px;margin-bottom:16px">
+          <iframe src="https://player.vimeo.com/video/1199545958?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Inspiration — competitor flows"></iframe>
+        </div>
+        <div class="inspo-grid reveal rd1">
+          <div class="inspo-tile"><img src="assets/templates/inspo.png" alt="Inspiration — AI template direction"></div>
+          <div class="inspo-tile"><img src="assets/templates/inspo2.png" alt="Inspiration — competitor template center"></div>
         </div>
       </div>
 
@@ -1404,36 +1495,34 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
         </div>
       </div>
 
-      <!-- WIDE IMAGE -->
+      <!-- SOLUTION FLOW VIDEOS -->
       <div class="proj-section" style="padding-top:0">
-        <div class="img-full reveal" style="aspect-ratio:21/9">
-          <div class="img-ph">
-            <div class="img-ph-inner" style="background:linear-gradient(120deg,#07070e,#0c0c1c,#07070e)"></div>
-            <div class="img-cross"><div class="img-cross-line"></div><span style="font-size:11px;letter-spacing:.14em;color:rgba(120,100,255,.5);text-transform:lowercase">end-to-end flow: problem → preview → working solution</span><div class="img-cross-line"></div></div>
-            <div class="img-ph-label">full flow · problem to working solution</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- MY ROLE -->
-      <div class="proj-section">
-        <div class="s-label reveal"><strong>.my role</strong></div>
-        <div class="my-role-grid">
-          <div class="reveal">
-            <div class="my-role-title">Task force lead &amp; lead designer —<br><em>end-to-end, start to shipped.</em></div>
-            <div class="role-tags">
-              <span class="role-tag">vision &amp; strategy</span>
-              <span class="role-tag">lead designer</span>
-              <span class="role-tag">team management</span>
-              <span class="role-tag">cross-team alignment</span>
-              <span class="role-tag">prototyping</span>
-              <span class="role-tag">executive presentation</span>
+        <div class="shipped-list">
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">flow · 01</div>
+            <div class="shipped-item-title">The user realizes they need something bigger</div>
+            <div class="shipped-video-wrap" style="padding-top:56.25%">
+              <iframe src="https://player.vimeo.com/video/1199545961?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Flow 1 — recognizing the problem"></iframe>
             </div>
+            <div class="shipped-body">The starting point. The user is working across several boards and slowly realizes they need a more complex solution to keep it all in view. This isn't a template they can name yet — it's a problem just starting to take shape.</div>
           </div>
-          <div class="my-role-body reveal rd2">
-            <p>I led the task force end-to-end — from defining the problem through to executive presentation and handoff. I designed most of the core flows myself as IC, managed one of the two designers directly, and partnered closely with the other.</p>
-            <p>This was a zero-to-one project: no prior brief, no existing solution to improve. We had to convince the company that the current template model was broken, and that a fundamentally different approach was worth building. That required vision work, user research, and a very clear point of view — all of which I owned.</p>
-            <p>The hardest part wasn't the design. It was building the alignment to act on it.</p>
+
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">flow · 02</div>
+            <div class="shipped-item-title">Describe the problem — get a store built around it</div>
+            <div class="shipped-video-wrap" style="padding-top:56.25%">
+              <iframe src="https://player.vimeo.com/video/1199545918?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Flow 2 — generated center"></iframe>
+            </div>
+            <div class="shipped-body">From global create, the user describes the problem in their own words — no template name, no category to pick. They land in the store, and the store has reorganized itself around them: every option generated to fit their problem, pre-filled with their real projects, people, and context.</div>
+          </div>
+
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">flow · 03</div>
+            <div class="shipped-item-title">The magic editor — useful from day one, with zero effort</div>
+            <div class="shipped-video-wrap" style="padding-top:56.25%">
+              <iframe src="https://player.vimeo.com/video/1199545923?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Flow 3 — magic editor"></iframe>
+            </div>
+            <div class="shipped-body">After install, the magic editor takes over. AI walks the user through every adjustment — columns, people, automations — and reshapes the template around their data as they go. No empty setup. No second day of work. It lands ready to use.</div>
           </div>
         </div>
       </div>
@@ -1469,41 +1558,27 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
         </div>
       </div>
 
-      <!-- 3-COL SURFACES -->
-      <div class="proj-section" style="padding-top:0">
-        <div class="img-3col reveal">
-          <div class="img-col">
-            <div class="img-ph" style="height:100%">
-              <div class="img-ph-inner" style="background:linear-gradient(180deg,#08080f,#0f0f20)"></div>
-              <span class="img-ph-label">the chat entry</span>
-            </div>
-          </div>
-          <div class="img-col">
-            <div class="img-ph" style="height:100%">
-              <div class="img-ph-inner" style="background:linear-gradient(180deg,#0a080f,#130d1a)"></div>
-              <span class="img-ph-label">the personalized store</span>
-            </div>
-          </div>
-          <div class="img-col">
-            <div class="img-ph" style="height:100%">
-              <div class="img-ph-inner" style="background:linear-gradient(180deg,#080a0f,#0d1018)"></div>
-              <span class="img-ph-label">live preview · your data</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- OUTCOMES -->
       <div class="proj-section">
         <div class="s-label reveal"><strong>.outcome</strong></div>
-        <div class="outcomes-grid" style="grid-template-columns:1fr 1fr">
+        <div class="intro-grid" style="margin-bottom:48px">
+          <div class="intro-big reveal">A task force vision — turned into <em>a funded product.</em></div>
+          <div class="intro-body reveal rd2">
+            <p>What started as an internal task force is now one of monday.com's funded product groups, staffed and shipping the direction we defined. The model we proposed — problem-first, generated, ready on day one — is now how the company thinks about templates.</p>
+          </div>
+        </div>
+        <div class="outcomes-grid" style="grid-template-columns:repeat(3,1fr)">
           <div class="outcome-item reveal rd1">
-            <div class="outcome-num" style="font-size:36px;line-height:1.2">Product<br>Group</div>
-            <div class="outcome-label">The vision became one of monday.com's funded product groups — staffed and shipping against the direction the task force defined</div>
+            <div class="outcome-num" style="font-size:44px">Funded</div>
+            <div class="outcome-label">From task force to a permanent product group — staffed, resourced, and shipping today</div>
           </div>
           <div class="outcome-item reveal rd2">
-            <div class="outcome-num" style="font-size:36px;line-height:1.2">New<br>Model</div>
-            <div class="outcome-label">Changed how monday.com builds templates — from catalog-thinking to system-thinking. The shift is now baked into how the team operates</div>
+            <div class="outcome-num" style="font-size:44px">Shipping</div>
+            <div class="outcome-label">The new model is in production — users describe a problem and get a solution generated around them</div>
+          </div>
+          <div class="outcome-item reveal rd3">
+            <div class="outcome-num" style="font-size:44px">Adopted</div>
+            <div class="outcome-label">Catalog-thinking is out. monday.com now builds templates as a system, not a list — and the shift is baked into how the org operates</div>
           </div>
         </div>
       </div>
