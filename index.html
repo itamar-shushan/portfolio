@@ -284,16 +284,27 @@ nav.show{opacity:1}
 .projects-section{padding:120px 56px}
 .section-label{font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:lowercase;margin-bottom:64px;display:flex;align-items:center;gap:12px}
 .section-label::before{content:'';width:24px;height:1px;background:var(--muted)}
-.projects-list{border-top:1px solid var(--border)}
-.project-row{display:flex;align-items:center;padding:28px 0;border-bottom:1px solid var(--border);cursor:pointer;position:relative;overflow:hidden;text-decoration:none;color:inherit;transition:padding-left .4s}
-.project-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--surface);transition:width .4s cubic-bezier(.4,0,.2,1);z-index:0}
+.projects-list{border-top:1px solid var(--border);display:flex;flex-direction:column}
+.project-row{display:flex;align-items:center;gap:56px;padding:40px 32px;border-bottom:1px solid var(--border);cursor:pointer;text-decoration:none;color:inherit;position:relative;overflow:hidden;border-radius:8px}
+.project-row::before{content:'';position:absolute;right:0;top:0;bottom:0;left:auto;width:0;background:var(--surface);transition:width .5s cubic-bezier(.4,0,.2,1);z-index:0;border-radius:8px}
 .project-row:hover::before{width:100%}
-.project-row:hover{padding-left:20px}
-.project-year{font-size:12px;color:var(--muted);width:60px;flex-shrink:0;position:relative;z-index:1}
-.project-cat{font-size:11px;letter-spacing:.1em;color:var(--muted);width:180px;flex-shrink:0;text-transform:lowercase;position:relative;z-index:1}
-.project-name{font-family:var(--serif);font-size:clamp(22px,3vw,36px);flex:1;position:relative;z-index:1}
-.project-arrow{font-size:20px;color:var(--accent);opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s;position:relative;z-index:1}
-.project-row:hover .project-arrow{opacity:1;transform:translateX(0)}
+.project-row > *{position:relative;z-index:1}
+.project-media{width:46%;max-width:560px;flex-shrink:0;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.project-media img{width:100%;height:100%;object-fit:contain;display:block}
+.project-text{flex:1;position:relative}
+.project-meta{display:flex;align-items:center;gap:24px;margin-bottom:18px}
+.project-year{font-size:12px;color:var(--muted)}
+.project-cat{font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:lowercase}
+.project-name{font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);line-height:1.15;margin:0 0 14px;display:block}
+.project-desc{font-size:14px;line-height:1.55;color:var(--muted);margin:0;max-width:46ch}
+.project-cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:lowercase;opacity:0;transition:opacity .35s .05s}
+.project-row:hover .project-cta{opacity:1}
+@media(max-width:860px){
+  .project-row{flex-direction:column;align-items:stretch;gap:20px;padding:32px 0}
+  .project-media{width:100%;max-width:none}
+  .project-text{padding:0}
+  .project-row:hover .project-text{padding-left:0}
+}
 
 /* floating preview */
 #project-preview{position:fixed;top:0;left:0;width:480px;height:330px;pointer-events:none;z-index:8000;border-radius:12px;overflow:hidden;opacity:0;transform:scale(.88) rotate(-2deg);transition:opacity .35s cubic-bezier(.4,0,.2,1),transform .35s cubic-bezier(.4,0,.2,1);box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
@@ -593,7 +604,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
     <div class="img-slot" id="slot-0" style="background:url('assets/hero.png') center/contain no-repeat"></div>
     <div class="img-slot" id="slot-1" style="background:url('assets/hero-jazz.png') center/contain no-repeat"></div>
     <div class="img-slot" id="slot-2" style="background:linear-gradient(135deg,#08080f,#1a1a3a)"></div>
-    <div class="img-slot" id="slot-3" style="background:linear-gradient(135deg,#1f0d05,#7a4a20)"></div>
+    <div class="img-slot" id="slot-3" style="background:linear-gradient(135deg,#0a1020,#243a5a)"></div>
     <div class="img-slot" id="slot-4" style="background:linear-gradient(135deg,#0a0f1a,#2a3a6a)"></div>
     <div class="preview-label" id="preview-label"></div>
   </div>
@@ -649,28 +660,52 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
       <div class="section-label reveal">selected work</div>
       <div class="projects-list">
         <div class="project-row reveal rd1" data-project="0">
-          <span class="project-year">2025</span>
-          <span class="project-cat">AI · Platform Design</span>
-          <span class="project-name">monday.com — The AI Platform</span>
-          <span class="project-arrow">↗</span>
+          <div class="project-media"><img src="assets/hero.png" alt="monday.com AI Platform"></div>
+          <div class="project-text">
+            <div class="project-meta">
+              <span class="project-year">2025</span>
+              <span class="project-cat">AI · Platform Design</span>
+            </div>
+            <h3 class="project-name">monday.com — The AI Platform</h3>
+            <p class="project-desc">Designing the AI layer across monday.com — from a new navigation paradigm to multi-agent workflows in everyday work.</p>
+            <span class="project-cta">click to preview <span class="arrow">→</span></span>
+          </div>
         </div>
         <div class="project-row reveal rd2" data-project="1">
-          <span class="project-year">2025</span>
-          <span class="project-cat">Design Vision · Film</span>
-          <span class="project-name">Vision UX — Three Principles</span>
-          <span class="project-arrow">↗</span>
+          <div class="project-media"><img src="assets/hero-jazz.png" alt="Vision UX — Three Principles"></div>
+          <div class="project-text">
+            <div class="project-meta">
+              <span class="project-year">2025</span>
+              <span class="project-cat">Design Vision · Film</span>
+            </div>
+            <h3 class="project-name">Vision UX — Three Principles</h3>
+            <p class="project-desc">A three-part design vision film, exploring how products should feel in the AI era. Shown at the company kickoff.</p>
+            <span class="project-cta">click to preview <span class="arrow">→</span></span>
+          </div>
         </div>
         <div class="project-row reveal rd3" data-project="2">
-          <span class="project-year">2025</span>
-          <span class="project-cat">Vision · AI · Templates</span>
-          <span class="project-name">Beyond Templates</span>
-          <span class="project-arrow">↗</span>
+          <div class="project-media"><img src="assets/templates/inspo.png" alt="Beyond Templates"></div>
+          <div class="project-text">
+            <div class="project-meta">
+              <span class="project-year">2025</span>
+              <span class="project-cat">Vision · AI · Templates</span>
+            </div>
+            <h3 class="project-name">Beyond Templates</h3>
+            <p class="project-desc">Rethinking onboarding for a generative future — moving past static templates toward setups that build themselves around you.</p>
+            <span class="project-cta">click to preview <span class="arrow">→</span></span>
+          </div>
         </div>
         <div class="project-row reveal" data-project="3">
-          <span class="project-year">2023</span>
-          <span class="project-cat">Branding · Identity</span>
-          <span class="project-name">Project Title 04</span>
-          <span class="project-arrow">↗</span>
+          <div class="project-media" style="background:linear-gradient(135deg,#0a0f1a,#2a3a6a)"></div>
+          <div class="project-text">
+            <div class="project-meta">
+              <span class="project-year">2026</span>
+              <span class="project-cat">In the Making · Desktop · System</span>
+            </div>
+            <h3 class="project-name">In the Making</h3>
+            <p class="project-desc">A new desktop system and design language — currently in development. Coming soon.</p>
+            <span class="project-cta">click to preview <span class="arrow">→</span></span>
+          </div>
         </div>
         <div class="project-row reveal" data-project="4" style="display:none">
           <span class="project-year">2022</span>
@@ -1588,16 +1623,163 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
     </div>
 
     <div class="next-proj" onclick="navigateTo('project',3)">
-      <div><div class="next-proj-label">next project</div><div class="next-proj-title">Project Title 04</div></div>
+      <div><div class="next-proj-label">next project</div><div class="next-proj-title">In the Making</div></div>
       <div class="next-arrow">↗</div>
 
     </div>
   </div>
 
   <div class="page" id="page-project-3">
-    <section class="proj-hero"><div class="proj-hero-bg"><div style="position:absolute;inset:0;background:linear-gradient(135deg,#1f0d05,#3a2010)"></div><div class="proj-hero-gradient"></div></div><div class="proj-scroll-cue"><div class="proj-scroll-line"></div><span>scroll</span></div><div class="proj-hero-meta"><div><div class="proj-hero-tag">Branding · Identity · 2023</div><h1 class="proj-hero-title">Project<br><em>Title</em><br>04</h1></div><div class="proj-hero-right"><div class="proj-stat"><strong>Client TBD</strong>Client</div></div></div></section>
-    <div class="proj-content"><div class="proj-section"><div class="s-label reveal">.context</div><div class="intro-big reveal">Add your project's <em>central question</em> here.</div></div></div>
-    <div class="next-proj" onclick="navigateTo('home')"><div><div class="next-proj-label">back to</div><div class="next-proj-title">all projects</div></div><div class="next-arrow">↗</div></div>
+
+    <section class="proj-hero">
+      <div class="proj-hero-bg">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#050510 0%,#0a1020 50%,#050510 100%)"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 75% 35%,rgba(70,140,200,.12),transparent 55%),radial-gradient(ellipse at 20% 75%,rgba(80,180,120,.08),transparent 55%)"></div>
+        <div class="proj-hero-gradient"></div>
+      </div>
+      <div class="proj-scroll-cue"><div class="proj-scroll-line"></div><span>scroll</span></div>
+      <div class="proj-hero-meta">
+        <div>
+          <div class="proj-hero-tag">Currently exploring · Two projects · monday.com · 2026</div>
+          <h1 class="proj-hero-title">In the<br><em>Making</em></h1>
+        </div>
+        <div class="proj-hero-right">
+          <div class="proj-stat"><strong>monday.com</strong>Company</div>
+          <div class="proj-stat"><strong>Ongoing · 2026</strong>Duration</div>
+          <div class="proj-stat"><strong>Design lead</strong>Role</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="overview-strip reveal">
+      <div class="ov-item"><div class="ov-label">What this is</div><div class="ov-value">Two parallel projects, currently in motion — shown as-is, not as finished case studies</div></div>
+      <div class="ov-item"><div class="ov-label">Project one</div><div class="ov-value">A native desktop app for monday — agents that live on your machine</div></div>
+      <div class="ov-item"><div class="ov-label">Project two</div><div class="ov-value">A system-wide visual facelift — new values applied across the existing workOS</div></div>
+      <div class="ov-item"><div class="ov-label">Status</div><div class="ov-value">Both in active design — sketches, exploration, and early UI</div></div>
+    </div>
+
+    <div class="proj-content">
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.in the making</strong></div>
+        <div class="intro-grid">
+          <div class="intro-big reveal">Two threads I'm pulling on <em>right now.</em></div>
+          <div class="intro-body reveal rd2">
+            <p>The rest of this page shows two separate projects — not woven into one story. They live here together because both are in motion, both are unfinished, and both are worth sharing before they're done. Each block stands alone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT ONE — NATIVE DESKTOP APP -->
+    <div class="principle p-blue">
+      <div class="proj-content">
+        <div class="principle-head reveal">
+          <span class="principle-num">01</span>
+          <div>
+            <div class="principle-tag">project one · native desktop</div>
+            <div class="principle-title">A monday app that<br><em>lives on your machine</em></div>
+          </div>
+        </div>
+        <div class="intro-grid">
+          <div class="intro-big reveal">Agents that <em>see your system,</em> hear your meetings, and help you in the moment.</div>
+          <div class="intro-body reveal rd2">
+            <p>monday has never had a native desktop experience. This is an early concept for one: a surface where our AI agents don't live behind a browser tab, but sit on the user's machine — with access to system context, files, calendars, and the room they're in.</p>
+            <p>The thesis: if an agent can see what you see and hear what you hear, the assistance stops being a chatbot you visit and starts being a colleague in the room. Sketches below are exploring what that surface could feel like.</p>
+          </div>
+        </div>
+
+        <div class="shipped-list">
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">sketch · 01</div>
+            <div class="shipped-item-title">The agent panel — context already loaded</div>
+            <div class="img-full" style="aspect-ratio:16/10;margin:0">
+              <img src="assets/Group 2147203824.png" alt="Native desktop sketch — agent panel" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
+            </div>
+            <div class="shipped-body">A persistent surface that opens with the user's current context already in view — active board, recent files, today's meetings. The agent isn't waiting for a prompt; it's caught up before the user starts typing.</div>
+          </div>
+
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">sketch · 02</div>
+            <div class="shipped-item-title">System awareness as a first-class input</div>
+            <div class="img-full" style="aspect-ratio:16/10;margin:0">
+              <img src="assets/Group 2147203825.png" alt="Native desktop sketch — system context" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
+            </div>
+            <div class="shipped-body">The desktop app pulls signals the web can't — what's open on screen, what was just copied, which calendar event is live. Those signals shape what the agent suggests next, without the user having to describe their setup.</div>
+          </div>
+
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">sketch · 03</div>
+            <div class="shipped-item-title">Listening in — meetings as an active surface</div>
+            <div class="img-full" style="aspect-ratio:16/10;margin:0">
+              <img src="assets/Group 2147203826.png" alt="Native desktop sketch — meeting assist" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
+            </div>
+            <div class="shipped-body">When a meeting starts, the agent joins as a quiet participant — capturing what's said, surfacing relevant work mid-conversation, and turning decisions into items the moment they're spoken. Exploring how unobtrusive this can stay.</div>
+          </div>
+        </div>
+
+        <div class="reveal" style="margin-top:64px;padding-top:32px;border-top:1px solid var(--p-border)">
+          <div class="principle-tag" style="margin-bottom:12px">status · project one</div>
+          <div style="font-family:var(--serif);font-size:clamp(20px,2vw,28px);line-height:1.3;color:var(--text)">Concept sketches, exploring the surface. Next: prototyping the agent panel and validating the meeting-listening flow with users.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT TWO — SYSTEM FACELIFT -->
+    <div class="principle p-green">
+      <div class="proj-content">
+        <div class="principle-head reveal">
+          <span class="principle-num">02</span>
+          <div>
+            <div class="principle-tag">project two · system facelift</div>
+            <div class="principle-title">A new face for<br><em>the existing system</em></div>
+          </div>
+        </div>
+        <div class="intro-grid">
+          <div class="intro-big reveal">Not a rebrand. <em>A facelift</em> — element by element, against a new set of visual values.</div>
+          <div class="intro-body reveal rd2">
+            <p>In parallel with the desktop work, I'm leading a visual refresh of the entire workOS. We've built a new "I believe" — a set of values the system should embody — and we're now designing against it. The brand stays. The surface changes.</p>
+            <p>The goal is alignment: the new desktop language and the existing product should feel like one family. That means walking through the system component by component and asking what each element wants to look like under the new values.</p>
+          </div>
+        </div>
+
+        <div class="img-full reveal" style="aspect-ratio:16/9;margin-bottom:64px">
+          <img src="assets/Screenshot 2026-06-08 at 16.16.40.png" alt="System facelift — early UI exploration" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
+        </div>
+
+        <div class="process-steps">
+          <div class="process-step reveal">
+            <div class="step-num">01</div>
+            <div class="step-title">Define the new values</div>
+            <div class="step-body">Before touching a pixel, we wrote down what we believe the product should feel like — the visual values that everything else gets measured against. This is the spine of the facelift; without it, every decision becomes a taste argument.</div>
+          </div>
+          <div class="process-step reveal rd1">
+            <div class="step-num">02</div>
+            <div class="step-title">Walk the system, element by element</div>
+            <div class="step-body">Buttons, tables, dialogs, navigation, the empty states no one looks at — every primitive gets revisited against the new values. Not a redesign per element, a re-evaluation: keep, refine, or rebuild.</div>
+          </div>
+          <div class="process-step reveal rd2">
+            <div class="step-num">03</div>
+            <div class="step-title">Align with the desktop language</div>
+            <div class="step-body">Whatever we land on has to feel native next to the desktop app. The two surfaces share a visual family — same materials, same hierarchy, same posture — even though the contexts are different.</div>
+          </div>
+          <div class="process-step reveal rd3">
+            <div class="step-num">04</div>
+            <div class="step-title">Roll it back into the product</div>
+            <div class="step-body">A facelift only counts if it actually ships. We're sequencing the rollout against real product surfaces — starting with the highest-traffic flows and working outward. No big-bang reveal, no parallel system.</div>
+          </div>
+        </div>
+
+        <div class="reveal" style="margin-top:64px;padding-top:32px;border-top:1px solid var(--p-border)">
+          <div class="principle-tag" style="margin-bottom:12px">status · project two</div>
+          <div style="font-family:var(--serif);font-size:clamp(20px,2vw,28px);line-height:1.3;color:var(--text)">Values written, first elements in design. Next: pressure-test the new visual values on a real product flow end-to-end.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="next-proj" onclick="navigateTo('home')">
+      <div><div class="next-proj-label">back to</div><div class="next-proj-title">all projects</div></div>
+      <div class="next-arrow">↗</div>
+    </div>
   </div>
 
 </div><!-- /portfolio -->
@@ -1776,18 +1958,12 @@ function initPortfolio(){
   const preview=document.getElementById('project-preview');
   const slots=document.querySelectorAll('#project-preview .img-slot');
   const previewLabel=document.getElementById('preview-label');
-  const meta=[{label:'ai · platform design'},{label:'design vision · film'},{label:'vision · ai · templates'},{label:'branding · identity'},{label:'design systems'}];
+  const meta=[{label:'ai · platform design'},{label:'design vision · film'},{label:'vision · ai · templates'},{label:'in the making · desktop · system'},{label:'design systems'}];
   let pX=0,pY=0,tX=0,tY=0,pActive=false,aSlot=-1;
   document.addEventListener('mousemove',e=>{tX=e.clientX+24;tY=e.clientY-110;if(!pActive){pX=tX;pY=tY;}});
   (function ap(){if(pActive){pX+=(tX-pX)*.1;pY+=(tY-pY)*.1;preview.style.left=pX+'px';preview.style.top=pY+'px';}requestAnimationFrame(ap);})();
   function playPop(){try{const c=new(window.AudioContext||window.webkitAudioContext)();const o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.setValueAtTime(420,c.currentTime);o.frequency.exponentialRampToValueAtTime(260,c.currentTime+.08);g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.14);o.start();o.stop(c.currentTime+.15);}catch(e){}}
-  document.querySelectorAll('.project-row').forEach((row,i)=>{
-    row.addEventListener('mouseenter',()=>{
-      if(aSlot!==i){if(aSlot>=0)playPop();slots.forEach(s=>s.classList.remove('active'));slots[i].classList.add('active');previewLabel.textContent=meta[i].label;aSlot=i;}
-      pActive=true;preview.classList.add('visible');
-    });
-    row.addEventListener('mouseleave',()=>{setTimeout(()=>{if(!document.querySelector('.project-row:hover')){preview.classList.remove('visible');pActive=false;aSlot=-1;slots.forEach(s=>s.classList.remove('active'));}},80);});
-  });
+  // inline project images now — floating preview disabled
 }
 
 // ── reveal on scroll ──
