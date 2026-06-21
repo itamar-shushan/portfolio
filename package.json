@@ -1,0 +1,12 @@
+{
+  "name": "itamar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "live-server --port=3030 --no-browser --watch=index.html,assets",
+    "start": "npx serve -p 3030 ."
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

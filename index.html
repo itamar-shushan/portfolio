@@ -702,6 +702,18 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
             <span class="project-cta">click to preview <span class="arrow">→</span></span>
           </div>
         </div>
+        <div class="project-row reveal" data-project="3">
+          <div class="project-media"><img src="assets/project-4/hero.png" alt="Workspace 2.0"></div>
+          <div class="project-text">
+            <div class="project-meta">
+              <span class="project-year">2026</span>
+              <span class="project-cat">Vision · AI · Workspaces</span>
+            </div>
+            <h3 class="project-name">Workspace 2.0</h3>
+            <p class="project-desc">Turning monday's workspaces from team folders into team brains — a shared space where humans and agents collaborate, governed by the team's own rules.</p>
+            <span class="project-cta">click to preview <span class="arrow">→</span></span>
+          </div>
+        </div>
         <div class="project-row reveal" data-project="4" style="display:none">
           <span class="project-year">2022</span>
           <span class="project-cat">Design Systems</span>
@@ -727,7 +739,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
     <section class="contact-section" id="contact">
       <div class="section-label reveal">.say hello</div>
       <div class="contact-big reveal">open to my next role<br><em>in designing the future.</em></div>
-      <div class="reveal rd1"><a href="https://www.linkedin.com/in/itamar-ben-shushan-74160012b/" target="_blank" class="contact-link">linkedin ↗</a></div>
+      <div class="reveal rd1" style="display:flex;gap:32px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/itamar-ben-shushan-74160012b/" target="_blank" class="contact-link">linkedin ↗</a><a href="tel:+972507873097" class="contact-link">+972 50-787-3097</a></div>
     </section>
 
     <footer><span>Itamar Ben Shushan · 2025</span><span>product design · tel aviv</span></footer>
@@ -1615,7 +1627,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
     </div>
 
     <div class="next-proj" onclick="navigateTo('project',3)">
-      <div><div class="next-proj-label">next project</div><div class="next-proj-title">In the Making</div></div>
+      <div><div class="next-proj-label">next project</div><div class="next-proj-title">Workspace 2.0</div></div>
       <div class="next-arrow">↗</div>
 
     </div>
@@ -1625,147 +1637,136 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.025;z
 
     <section class="proj-hero">
       <div class="proj-hero-bg">
-        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#050510 0%,#0a1020 50%,#050510 100%)"></div>
-        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 75% 35%,rgba(70,140,200,.12),transparent 55%),radial-gradient(ellipse at 20% 75%,rgba(80,180,120,.08),transparent 55%)"></div>
-        <div class="proj-hero-gradient"></div>
+        <img src="assets/project-4/hero.png" alt="" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;height:80%;object-fit:contain;object-position:center;pointer-events:none">
       </div>
       <div class="proj-scroll-cue"><div class="proj-scroll-line"></div><span>scroll</span></div>
       <div class="proj-hero-meta">
         <div>
-          <div class="proj-hero-tag">Currently exploring · Two projects · monday.com · 2026</div>
-          <h1 class="proj-hero-title">In the<br><em>Making</em></h1>
+          <div class="proj-hero-tag">Vision · AI · Workspaces · monday.com · 2026</div>
+          <h1 class="proj-hero-title">Workspace<br><em>2.0</em></h1>
         </div>
         <div class="proj-hero-right">
           <div class="proj-stat"><strong>monday.com</strong>Company</div>
-          <div class="proj-stat"><strong>Ongoing · 2026</strong>Duration</div>
-          <div class="proj-stat"><strong>Design lead</strong>Role</div>
+          <div class="proj-stat"><strong>Vision accepted</strong>Status</div>
+          <div class="proj-stat"><strong>Vision lead &amp; designer</strong>Role</div>
         </div>
       </div>
     </section>
 
     <div class="overview-strip reveal">
-      <div class="ov-item"><div class="ov-label">What this is</div><div class="ov-value">Two parallel projects, currently in motion — shown as-is, not as finished case studies</div></div>
-      <div class="ov-item"><div class="ov-label">Project one</div><div class="ov-value">A native desktop app for monday — agents that live on your machine</div></div>
-      <div class="ov-item"><div class="ov-label">Project two</div><div class="ov-value">A system-wide visual facelift — new values applied across the existing workOS</div></div>
-      <div class="ov-item"><div class="ov-label">Status</div><div class="ov-value">Both in active design — sketches, exploration, and early UI</div></div>
+      <div class="ov-item"><div class="ov-label">The shift</div><div class="ov-value">From a folder of team content to a workspace brain that collaborates with the team</div></div>
+      <div class="ov-item"><div class="ov-label">My role</div><div class="ov-value">Took a stalled initiative 0→1 — owned the vision, partnered with the group leadership, pitched to senior leadership</div></div>
+      <div class="ov-item"><div class="ov-label">Why now</div><div class="ov-value">AI changed how teams work — the old workspace model couldn't host humans and agents in one place</div></div>
+      <div class="ov-item"><div class="ov-label">Outcome</div><div class="ov-value">New vision accepted by leadership and now moving into build with the original group</div></div>
     </div>
 
     <div class="proj-content">
+
+      <!-- THE PROBLEM -->
       <div class="proj-section">
-        <div class="s-label reveal"><strong>.in the making</strong></div>
+        <div class="s-label reveal"><strong>.the problem</strong></div>
         <div class="intro-grid">
-          <div class="intro-big reveal">Two threads I'm pulling on <em>right now.</em></div>
+          <div class="intro-big reveal">Workspaces were built for <em>folders of work</em> — not for teams collaborating with AI.</div>
           <div class="intro-body reveal rd2">
-            <p>The rest of this page shows two separate projects — not woven into one story. They live here together because both are in motion, both are unfinished, and both are worth sharing before they're done. Each block stands alone.</p>
+            <p>In monday, every team has a workspace — the container where all their boards, docs, dashboards, and people live. It's how a company is organised: one workspace per team, one team per workspace. That model was right for a decade.</p>
+            <p>But the world of collaboration changed. Teams don't just share files anymore — they share agents, context, decisions, and ongoing AI work. The workspace was still a static container. It held the team's stuff; it didn't think with the team. We needed to uplift it.</p>
+          </div>
+        </div>
+        <div class="reveal" style="margin-top:48px">
+          <div style="padding:75% 0 0 0;position:relative;border-radius:10px;overflow:hidden">
+            <iframe src="https://player.vimeo.com/video/1203215975?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%" title="Workspace 2.0 — the problem"></iframe>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- PROJECT ONE — NATIVE DESKTOP APP -->
-    <div class="principle p-blue">
-      <div class="proj-content">
-        <div class="principle-head reveal">
-          <span class="principle-num">01</span>
-          <div>
-            <div class="principle-tag">project one · native desktop</div>
-            <div class="principle-title">A monday app that<br><em>lives on your machine</em></div>
+      <!-- MY ROLE -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.my role</strong></div>
+        <div class="my-role-grid">
+          <div class="reveal">
+            <div class="my-role-title">Vision lead, 0 → 1 —<br><em>recovered a stalled initiative and pitched it through.</em></div>
+            <div class="role-tags">
+              <span class="role-tag">product vision</span>
+              <span class="role-tag">strategy</span>
+              <span class="role-tag">lead designer</span>
+              <span class="role-tag">leadership alignment</span>
+              <span class="role-tag">executive presentation</span>
+            </div>
+          </div>
+          <div class="my-role-body reveal rd2">
+            <p>The group that owned the workspace didn't reach a vision that landed. The work had stalled before it could be shown to leadership. I stepped in from the outside to give the effort a fresh perspective and a real direction.</p>
+            <p>I worked 1:1 with the group's leadership over weeks — shaping the thesis, designing the core surfaces, and translating the concept into something senior leadership could decide on. The new design and vision were accepted, and the original group is now picking it up to build against.</p>
           </div>
         </div>
-        <div class="intro-grid">
-          <div class="intro-big reveal">Agents that <em>see your system,</em> hear your meetings, and help you in the moment.</div>
+      </div>
+
+      <!-- WHAT WE BUILT -->
+      <div class="proj-section">
+        <div class="s-label reveal"><strong>.what we built</strong></div>
+        <div class="intro-grid" style="margin-bottom:64px">
+          <div class="intro-big reveal">Six moves that turned the workspace into <em>a team brain.</em></div>
           <div class="intro-body reveal rd2">
-            <p>monday has never had a native desktop experience. This is an early concept for one: a surface where our AI agents don't live behind a browser tab, but sit on the user's machine — with access to system context, files, calendars, and the room they're in.</p>
-            <p>The thesis: if an agent can see what you see and hear what you hear, the assistance stops being a chatbot you visit and starts being a colleague in the room. Sketches below are exploring what that surface could feel like.</p>
+            <p>Each one reframes a piece of the old workspace around the new model: AI and humans collaborating in one shared surface, with shared context, shared agents, and shared rules.</p>
           </div>
         </div>
 
         <div class="shipped-list">
           <div class="shipped-item reveal">
-            <div class="shipped-item-num">sketch · 01</div>
-            <div class="shipped-item-title">The agent panel — context already loaded</div>
+            <div class="shipped-item-num">01</div>
+            <div class="shipped-item-title">Workspace home — a central chat with the team's agent</div>
             <div class="img-full" style="aspect-ratio:16/10;margin:0">
-              <img src="assets/Group 2147203824.png" alt="Native desktop sketch — agent panel" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
+              <img src="assets/project-4/1.png" alt="Workspace home — central chat with the team agent" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
             </div>
-            <div class="shipped-body">A persistent surface that opens with the user's current context already in view — active board, recent files, today's meetings. The agent isn't waiting for a prompt; it's caught up before the user starts typing.</div>
+            <div class="shipped-body">Every workspace now opens to a home — a primary chat with an agent that's born with the workspace. It carries the team's context, brokers collaboration, and is the first place anyone goes to ask, plan, or hand off work. The workspace isn't a folder anymore; it's a room you walk into.</div>
           </div>
 
           <div class="shipped-item reveal">
-            <div class="shipped-item-num">sketch · 02</div>
-            <div class="shipped-item-title">System awareness as a first-class input</div>
+            <div class="shipped-item-num">02</div>
+            <div class="shipped-item-title">Onboarding — guided build, in the user's own words</div>
             <div class="img-full" style="aspect-ratio:16/10;margin:0">
-              <img src="assets/Group 2147203825.png" alt="Native desktop sketch — system context" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
+              <img src="assets/project-4/6.png" alt="Onboarding — guided build with free-text and form" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
             </div>
-            <div class="shipped-body">The desktop app pulls signals the web can't — what's open on screen, what was just copied, which calendar event is live. Those signals shape what the agent suggests next, without the user having to describe their setup.</div>
+            <div class="shipped-body">Onboarding became a building experience instead of a setup wizard. New teams describe what they do in free speech, answer a light form where it helps, and the workspace builds itself around their answers. The new user starts when and how they want — no empty board, no blank canvas.</div>
           </div>
 
           <div class="shipped-item reveal">
-            <div class="shipped-item-num">sketch · 03</div>
-            <div class="shipped-item-title">Listening in — meetings as an active surface</div>
+            <div class="shipped-item-num">03</div>
+            <div class="shipped-item-title">Agent feed — proactive updates from every agent in the workspace</div>
             <div class="img-full" style="aspect-ratio:16/10;margin:0">
-              <img src="assets/Group 2147203826.png" alt="Native desktop sketch — meeting assist" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
+              <img src="assets/project-4/2.png" alt="Agent feed — social-style stream of agent updates" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
             </div>
-            <div class="shipped-body">When a meeting starts, the agent joins as a quiet participant — capturing what's said, surfacing relevant work mid-conversation, and turning decisions into items the moment they're spoken. Exploring how unobtrusive this can stay.</div>
+            <div class="shipped-body">All the workspace's agents post into a single feed that reads like a social stream. Instead of silently automating in the background, they surface what they did, what they noticed, and what the team should look at next. Agents stop being invisible — they become teammates with a voice.</div>
           </div>
-        </div>
 
-        <div class="reveal" style="margin-top:64px;padding-top:32px;border-top:1px solid var(--p-border)">
-          <div class="principle-tag" style="margin-bottom:12px">status · project one</div>
-          <div style="font-family:var(--serif);font-size:clamp(20px,2vw,28px);line-height:1.3;color:var(--text)">Concept sketches, exploring the surface. Next: prototyping the agent panel and validating the meeting-listening flow with users.</div>
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">04</div>
+            <div class="shipped-item-title">A new left panel and a workspace brain</div>
+            <div class="img-full" style="aspect-ratio:16/10;margin:0">
+              <img src="assets/project-4/4.png" alt="Restructured left panel and the workspace brain" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
+            </div>
+            <div class="shipped-body">Rebuilt the left panel and the project hierarchy around how teams actually navigate. At the heart of it sits the brain — a curated layer of definitions, rules, and shared understanding that the team writes and the workspace acts on. The brain is what makes the agents speak the team's language.</div>
+          </div>
+
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">05</div>
+            <div class="shipped-item-title">Sources — a context layer beneath the content</div>
+            <div class="img-full" style="aspect-ratio:16/10;margin:0">
+              <img src="assets/project-4/5.png" alt="Sources — external context and team-created assets as first-class context" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
+            </div>
+            <div class="shipped-body">Beneath the boards and docs we added Sources — a structured layer for everything the team relies on but didn't have a home for: external documents, links, and the assets the team produces over time. Everything in Sources becomes context the workspace and its agents can draw from, so humans and AI work off the same truth.</div>
+          </div>
+
+          <div class="shipped-item reveal">
+            <div class="shipped-item-num">06</div>
+            <div class="shipped-item-title">One place for people and agents</div>
+            <div class="img-full" style="aspect-ratio:16/10;margin:0">
+              <img src="assets/project-4/7.png" alt="Unified members and agents — single management surface" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
+            </div>
+            <div class="shipped-body">Centralised members and agents into one surface. Same membership model, same permissions, same place to add, remove, or scope access. The team is no longer just humans — it's the humans and the agents that work alongside them, managed together.</div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- PROJECT TWO — SYSTEM FACELIFT -->
-    <div class="principle p-green">
-      <div class="proj-content">
-        <div class="principle-head reveal">
-          <span class="principle-num">02</span>
-          <div>
-            <div class="principle-tag">project two · system facelift</div>
-            <div class="principle-title">A new face for<br><em>the existing system</em></div>
-          </div>
-        </div>
-        <div class="intro-grid">
-          <div class="intro-big reveal">Not a rebrand. <em>A facelift</em> — element by element, against a new set of visual values.</div>
-          <div class="intro-body reveal rd2">
-            <p>In parallel with the desktop work, I'm leading a visual refresh of the entire workOS. We've built a new "I believe" — a set of values the system should embody — and we're now designing against it. The brand stays. The surface changes.</p>
-            <p>The goal is alignment: the new desktop language and the existing product should feel like one family. That means walking through the system component by component and asking what each element wants to look like under the new values.</p>
-          </div>
-        </div>
-
-        <div class="img-full reveal" style="aspect-ratio:16/9;margin-bottom:64px">
-          <img src="assets/Screenshot 2026-06-08 at 16.16.40.png" alt="System facelift — early UI exploration" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:12px">
-        </div>
-
-        <div class="process-steps">
-          <div class="process-step reveal">
-            <div class="step-num">01</div>
-            <div class="step-title">Define the new values</div>
-            <div class="step-body">Before touching a pixel, we wrote down what we believe the product should feel like — the visual values that everything else gets measured against. This is the spine of the facelift; without it, every decision becomes a taste argument.</div>
-          </div>
-          <div class="process-step reveal rd1">
-            <div class="step-num">02</div>
-            <div class="step-title">Walk the system, element by element</div>
-            <div class="step-body">Buttons, tables, dialogs, navigation, the empty states no one looks at — every primitive gets revisited against the new values. Not a redesign per element, a re-evaluation: keep, refine, or rebuild.</div>
-          </div>
-          <div class="process-step reveal rd2">
-            <div class="step-num">03</div>
-            <div class="step-title">Align with the desktop language</div>
-            <div class="step-body">Whatever we land on has to feel native next to the desktop app. The two surfaces share a visual family — same materials, same hierarchy, same posture — even though the contexts are different.</div>
-          </div>
-          <div class="process-step reveal rd3">
-            <div class="step-num">04</div>
-            <div class="step-title">Roll it back into the product</div>
-            <div class="step-body">A facelift only counts if it actually ships. We're sequencing the rollout against real product surfaces — starting with the highest-traffic flows and working outward. No big-bang reveal, no parallel system.</div>
-          </div>
-        </div>
-
-        <div class="reveal" style="margin-top:64px;padding-top:32px;border-top:1px solid var(--p-border)">
-          <div class="principle-tag" style="margin-bottom:12px">status · project two</div>
-          <div style="font-family:var(--serif);font-size:clamp(20px,2vw,28px);line-height:1.3;color:var(--text)">Values written, first elements in design. Next: pressure-test the new visual values on a real product flow end-to-end.</div>
-        </div>
-      </div>
     </div>
 
     <div class="next-proj" onclick="navigateTo('home')">
